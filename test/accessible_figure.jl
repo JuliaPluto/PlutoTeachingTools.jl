@@ -218,3 +218,14 @@ end
     end
     @test !occursin("hidden", html(figure_with_alt(FakePlot(), "a")))
 end
+
+# A failing renderer can write nothing without throwing, as Gaston.jl does when gnuplot fails.
+struct FakeSilentFailure end
+Base.show(::IO, ::MIME"image/svg+xml", ::FakeSilentFailure) = nothing
+Base.show(::IO, ::MIME"image/png", ::FakeSilentFailure) = nothing
+
+@testset "empty output" begin
+    figure(; kwargs...) = figure_with_alt(FakeSilentFailure(), "a"; kwargs...)
+    @test_throws "as image/svg+xml wrote nothing" figure()
+    @test_throws "as image/png wrote nothing" figure(; format=:png)
+end

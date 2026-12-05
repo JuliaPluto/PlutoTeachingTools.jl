@@ -141,6 +141,15 @@ function figure_content(p, decorative::Bool, width, format)
     image = render_image(p, format, width)
     image === nothing && return html_content(p, decorative, width)
     mime, bytes, shown_width = image
+    if isempty(bytes)
+        throw(
+            ArgumentError(
+                "figure_with_alt: showing $(typeof(p)) as $(mime) wrote nothing. " *
+                "The plotting package failed to render it; see the cell log for its " *
+                "messages.",
+            ),
+        )
+    end
     src = "data:$(mime);base64,$(base64encode(bytes))"
     return image_content(src, Dict{String,Any}(), shown_width)
 end
