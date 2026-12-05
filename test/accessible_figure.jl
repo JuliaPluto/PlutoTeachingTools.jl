@@ -67,6 +67,23 @@ end
     @test occursin("Figure description", out)
 end
 
+# The caption belongs next to the figure, and `<figcaption>` must be its first or last child,
+# so the description goes inside it. Only the caption's own element names the figure.
+@testset "caption before description" begin
+    for p in (FakePlot(), FakeInteractive())
+        out = html(figure_with_alt(p, "a"; caption="Short", description="Long story"))
+        @test occursin(
+            r"<figcaption><div id=.ptt-caption-\w+.[^>]*>Short</div><details>.*</div></figcaption></figure>"s,
+            out,
+        )
+    end
+    out = html(figure_with_alt(FakePlot(), "a"; caption="Short", description="Long story"))
+    id = match(r"<figure[^>]*aria-labelledby=.(ptt-caption-\w+)", out)[1]
+    @test occursin(Regex("<div id=.$id.[^>]*>Short</div>"), out)
+    out = html(figure_with_alt(FakePlot(), "a"; description="Long story"))
+    @test !occursin("<figcaption", out)
+end
+
 @testset "resources and plain text" begin
     resource = PlutoUI.Resource("https://example.org/duck.png", :width => 100)
     out = html(figure_with_alt(resource; alt="A duck"))

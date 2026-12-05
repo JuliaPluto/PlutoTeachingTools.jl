@@ -305,19 +305,18 @@ function Base.show(io::IO, m::MIME"text/html", figure::AccessibleFigure)
             """<details><summary lang=$(isempty(lang_code) ? nothing : lang_code)>$(figure_description_str(figure.lang))</summary><div>$(figure.description)</div></details><div id=$(description_id) hidden>$(figure.description)</div>"""
         )
     end
-    caption_block = if figure.caption === nothing
-        nothing
+    # The caption goes first, next to the figure. `<figcaption>` must be the first or last
+    # child of `<figure>`, so it also holds the description, and only the inner element
+    # names the figure.
+    blocks = if figure.caption === nothing
+        description_block
     else
-        @htl("""<figcaption id=$(caption_id)>$(figure.caption)</figcaption>""")
+        @htl(
+            """<figcaption><div id=$(caption_id)>$(figure.caption)</div>$(description_block)</figcaption>"""
+        )
     end
 
-    markup = figure_markup(
-        figure.content,
-        figure.alt,
-        caption_id,
-        description_id,
-        (description_block, caption_block),
-    )
+    markup = figure_markup(figure.content, figure.alt, caption_id, description_id, blocks)
     return show(io, m, markup)
 end
 
