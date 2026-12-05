@@ -25,20 +25,25 @@ end
 
 """
     figure_with_alt(p, alt; caption=nothing, description=nothing, width=nothing,
-                    lang=default_language[])
+                    format=nothing, interactive=false, lang=default_language[])
     figure_with_alt(p; decorative=true, kwargs...)
 
 Display a plot or image with alternative text, so that screen reader users get its content
 ([WCAG 1.1.1](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content)).
 Pluto shows plots as inline SVG without an accessible name.
 
-`p` is anything that can be shown as `image/svg+xml` or `image/png` (such as a Plots.jl figure
-using the GR backend), or an image `PlutoUI.Resource`, as returned by `LocalResource`.
+`p` is anything that can be shown as `image/svg+xml`, `image/png` or `image/gif` (such as a
+Plots.jl figure using the GR backend, or its `gif` animations), or an image
+`PlutoUI.Resource`, as returned by `LocalResource` from PlutoUI. SVG is preferred, but PNG is
+used instead if the SVG is larger than 2 MiB, as for a scatter plot of many points.
 
 Objects that can only be shown as `text/html`, such as an interactive Plots.jl figure using
 the `plotly()` backend, stay interactive: `alt` names the `<figure>` around them, and their own
 text and controls remain available to assistive technology. `decorative` and `width` do not
 apply to them.
+
+Some objects can be shown both as an image and as interactive HTML, such as VegaLite.jl plots
+in Pluto. The image is used unless `interactive=true`, which keeps tooltips and selections.
 
 # Arguments
 - `alt`: short text alternative. Required unless `decorative=true`.
@@ -48,8 +53,12 @@ apply to them.
 - `caption`: visible caption.
 - `description`: longer description for complex charts, shown in a collapsed section
   (see [complex images](https://www.w3.org/WAI/tutorials/images/complex/)).
+  Screen readers are given it as the description of the figure, also while it is collapsed.
 - `decorative`: the image carries no information, so assistive technology should skip it.
 - `width`: image width, as in the HTML `width` attribute. The image never exceeds its container.
+- `format`: `:png` or `:svg` to choose the image type, instead of the automatic choice
+  described above. Plots.jl's `fmt=:png` does not have this effect.
+- `interactive`: show `p` as `text/html` even if it can also be shown as an image.
 
 # Writing alternative text
 The package can only check that `alt` exists, not that it is useful.
@@ -59,6 +68,21 @@ The package can only check that `alt` exists, not that it is useful.
 - Put trends and key numbers in `description` if they take more than a sentence.
 - Compute numbers that depend on the data or on a widget, and interpolate them, so that the
   text stays true when the figure changes.
+- Alternative text does not help readers who see the figure but not all its colors. Tell
+  series apart by markers, line styles or direct labels as well
+  ([WCAG 1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color)).
+
+# Using the result
+- To bind the value of an interactive figure, such as with PlutoPlotly.jl, bind first and then
+  wrap, in one cell. `@bind x figure_with_alt(p, alt)` leaves `x` as `nothing`.
+  ```julia
+  begin
+      bound = @bind x p
+      figure_with_alt(bound, "Clickable scatter plot of mass against radius")
+  end
+  ```
+- Macros such as StatsPlots.jl's `@df` and `@animate` take everything after them as their
+  own arguments. Assign their result to a variable and pass the variable.
 
 # Examples
 ```julia
@@ -76,6 +100,8 @@ function figure_with_alt(
     description=nothing,
     decorative::Bool=false,
     width=nothing,
+    format::Union{Symbol,Nothing}=nothing,
+    interactive::Bool=false,
     lang::AbstractLanguage=default_language[],
 )
     if !isempty(text) && alt != text
@@ -92,32 +118,51 @@ function figure_with_alt(
     if length(alt) > 150
         @warn "alt text is longer than 150 characters. Consider moving details to the `description` keyword." maxlog = 1
     end
-    content = figure_content(p, decorative, width)
+    content = if !interactive
+        figure_content(p, decorative, width, format)
+    elseif format === nothing
+        html_content(p, decorative, width)
+    else
+        throw(ArgumentError("format does not apply with interactive=true."))
+    end
     return AccessibleFigure(content, decorative ? "" : String(alt), caption, description, lang)
 end
 
-function figure_content(r::Resource, decorative::Bool, width)
+function figure_content(r::Resource, decorative::Bool, width, format)
     if r.mime !== nothing && !startswith(string(r.mime), "image/")
         throw(ArgumentError("figure_with_alt needs an image resource, got $(r.mime)."))
     end
+    format === nothing || throw(ArgumentError("format does not apply to image resources."))
     attributes = Dict{String,Any}(string(key) => value for (key, value) in r.html_attributes)
     return image_content(String(r.src), attributes, width)
 end
 
-function figure_content(p, decorative::Bool, width)
-    for mime in (MIME"image/svg+xml"(), MIME"image/png"())
-        if showable(mime, p)
-            buffer = IOBuffer()
-            show(buffer, mime, p)
-            src = "data:$(mime);base64,$(base64encode(take!(buffer)))"
-            return image_content(src, Dict{String,Any}(), width)
-        end
-    end
+function figure_content(p, decorative::Bool, width, format)
+    image = render_image(p, format, width)
+    image === nothing && return html_content(p, decorative, width)
+    mime, bytes, shown_width = image
+    src = "data:$(mime);base64,$(base64encode(bytes))"
+    return image_content(src, Dict{String,Any}(), shown_width)
+end
+
+# A `Resource` shown as HTML is an `<img>` without `alt`.
+function html_content(::Resource, decorative::Bool, width)
+    throw(ArgumentError("interactive does not apply to image resources."))
+end
+
+function html_content(p, decorative::Bool, width)
     if !showable(MIME"text/html"(), p)
+        # The type alone does not tell wrapper types apart (every Python object is a `Py`).
+        preview = sprint(show, MIME"text/plain"(), p; context=:limit => true)
         throw(
             ArgumentError(
                 "figure_with_alt needs an object that can be shown as image/svg+xml, " *
-                "image/png or text/html, got $(typeof(p)). " *
+                "image/png, image/gif or text/html (only text/html if interactive=true), " *
+                "got $(typeof(p)): $(first(preview, 80))\n" *
+                "Render a plot specification first (for example draw(spec) in " *
+                "AlgebraOfGraphics). Pass the whole figure, not a part of it (such as " *
+                "axes or the value returned by a plotting call), draw on it first, and " *
+                "make one call per figure of a collection. " *
                 "You can also save the figure to a file and pass LocalResource(path).",
             ),
         )
@@ -130,6 +175,83 @@ function figure_content(p, decorative::Bool, width)
         )
     end
     return HTMLContent(p)
+end
+
+# An SVG with one element per data point can be tens of megabytes, which makes notebooks and
+# their exports slow, so a large one gives way to PNG when the object offers it.
+const MAX_SVG_BYTES = 2^21
+
+# Returns the MIME type, the bytes and the width to show the image at (`nothing` for the
+# image's own size), or `nothing` if `p` is not an image.
+function render_image(p, ::Nothing, width)
+    svg = MIME"image/svg+xml"()
+    png = MIME"image/png"()
+    if showable(svg, p)
+        bytes = render(svg, p)
+        if length(bytes) <= MAX_SVG_BYTES || !showable(png, p)
+            return svg, bytes, width
+        end
+        return png, render(png, p), width === nothing ? png_width(p, bytes) : width
+    end
+    if showable(png, p)
+        return png, render(png, p), width === nothing ? png_width(p, nothing) : width
+    end
+    # GIF comes after PNG and keeps animations, which as HTML would have an unnamed image.
+    gif = MIME"image/gif"()
+    showable(gif, p) && return gif, render(gif, p), width
+    return nothing
+end
+
+function render_image(p, format::Symbol, width)
+    mime = if format === :png
+        MIME"image/png"()
+    elseif format === :svg
+        MIME"image/svg+xml"()
+    else
+        throw(ArgumentError("format must be :png or :svg, got :$(format)."))
+    end
+    if !showable(mime, p)
+        throw(ArgumentError("format=:$(format), but $(typeof(p)) cannot be shown as $(mime)."))
+    end
+    bytes = render(mime, p)
+    if format === :png && width === nothing
+        svg = MIME"image/svg+xml"()
+        width = png_width(p, showable(svg, p) ? render(svg, p) : nothing)
+    end
+    return mime, bytes, width
+end
+
+function render(mime::MIME, p)
+    buffer = IOBuffer()
+    show(buffer, mime, p)
+    return take!(buffer)
+end
+
+# A high resolution PNG has more pixels than the figure is meant to appear wide. The width
+# comes from the figure's SVG if there is one, and otherwise from its own `<img>` markup.
+function png_width(p, svg::Union{AbstractVector{UInt8},Nothing})
+    width = svg === nothing ? nothing : svg_width(svg)
+    return width === nothing ? img_width(p) : width
+end
+
+# Width of an SVG document in CSS pixels, or `nothing` if its root element gives none in a
+# supported unit. Only the start is searched, since the document can be very large.
+function svg_width(bytes::AbstractVector{UInt8})
+    start = String(bytes[begin:min(end, 2000)])
+    root_width = r"<svg\s(?:[^>]*?\s)?width=[\"']([0-9]+(?:\.[0-9]+)?)(px|pt|)[\"']"
+    found = match(root_width, start)
+    found === nothing && return nothing
+    pixels_per_unit = found[2] == "pt" ? 4 / 3 : 1
+    return round(Int, parse(Float64, something(found[1])) * pixels_per_unit)
+end
+
+# Makie, for example, states the intended width only in the `<img>` it writes as `text/html`.
+function img_width(p)
+    showable(MIME"text/html"(), p) || return nothing
+    # Searching all of a large data URI can exceed the regex engine's match limit.
+    start = first(sprint(show, MIME"text/html"(), p), 1000)
+    found = match(r"\A\s*<img\s(?:[^>]*?\s)?width=[\"']?(\d+)(?=[\"'\s/>])", start)
+    return found === nothing ? nothing : parse(Int, something(found[1]))
 end
 
 function image_content(src::String, attributes::Dict{String,Any}, width)
@@ -158,11 +280,13 @@ function Base.show(io::IO, m::MIME"text/html", figure::AccessibleFigure)
     description_id = figure.description === nothing ? nothing : "ptt-description-$id"
     lang_code = get_language_code(figure.lang)
 
-    details_block = if figure.description === nothing
+    # Browsers compute no description from the contents of a closed `<details>`, so assistive
+    # technology is pointed to a hidden copy, which is not read anywhere else.
+    description_block = if figure.description === nothing
         nothing
     else
         @htl(
-            """<details><summary lang=$(isempty(lang_code) ? nothing : lang_code)>$(figure_description_str(figure.lang))</summary><div id=$(description_id)>$(figure.description)</div></details>"""
+            """<details><summary lang=$(isempty(lang_code) ? nothing : lang_code)>$(figure_description_str(figure.lang))</summary><div>$(figure.description)</div></details><div id=$(description_id) hidden>$(figure.description)</div>"""
         )
     end
     caption_block = if figure.caption === nothing
@@ -172,7 +296,11 @@ function Base.show(io::IO, m::MIME"text/html", figure::AccessibleFigure)
     end
 
     markup = figure_markup(
-        figure.content, figure.alt, caption_id, description_id, (details_block, caption_block)
+        figure.content,
+        figure.alt,
+        caption_id,
+        description_id,
+        (description_block, caption_block),
     )
     return show(io, m, markup)
 end

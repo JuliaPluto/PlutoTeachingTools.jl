@@ -76,3 +76,145 @@ end
     @test_throws ArgumentError figure_with_alt(sound; alt="quack")
     @test occursin("A duck", repr(MIME"text/plain"(), figure_with_alt(resource; alt="A duck")))
 end
+
+struct FakeAnimation end
+Base.show(io::IO, ::MIME"image/gif", ::FakeAnimation) = print(io, "GIF89a")
+Base.show(io::IO, ::MIME"text/html", ::FakeAnimation) = print(io, "<img>")
+
+# A plot whose SVG has a given size.
+struct FakeBigPlot
+    svg_bytes::Int
+end
+Base.show(io::IO, ::MIME"image/svg+xml", p::FakeBigPlot) = print(io, " "^p.svg_bytes)
+Base.show(io::IO, ::MIME"image/png", ::FakeBigPlot) = write(io, UInt8[0x89, 0x50])
+
+struct FakeBigSVG end
+Base.show(io::IO, ::MIME"image/svg+xml", ::FakeBigSVG) = print(io, " "^(2^21 + 1))
+
+@testset "animation" begin
+    out = html(figure_with_alt(FakeAnimation(), "A moving wave"; width=100))
+    @test occursin("data:image/gif;base64,", out)
+    @test occursin(r"<img[^>]*alt=.A moving wave", out)
+end
+
+@testset "large SVG" begin
+    small = html(figure_with_alt(FakeBigPlot(2^21), "few points"))
+    @test occursin("data:image/svg+xml;base64,", small)
+    large = html(figure_with_alt(FakeBigPlot(2^21 + 1), "many points"))
+    @test occursin("data:image/png;base64,", large)
+    # Without a PNG there is nothing to fall back to.
+    only_svg = html(figure_with_alt(FakeBigSVG(), "many points"))
+    @test occursin("data:image/svg+xml;base64,", only_svg)
+end
+
+# A plot with a large SVG with a given root element, and a PNG.
+struct FakeSizedPlot
+    root::String
+end
+function Base.show(io::IO, ::MIME"image/svg+xml", p::FakeSizedPlot)
+    return print(io, "<?xml version=\"1.0\"?>\n", p.root, " "^(2^21))
+end
+Base.show(io::IO, ::MIME"image/png", ::FakeSizedPlot) = write(io, UInt8[0x89, 0x50])
+
+@testset "PNG in place of a large SVG takes its width" begin
+    attributes(root; kwargs...) =
+        figure_with_alt(FakeSizedPlot(root), "dots"; kwargs...).content.attributes
+    @test attributes("<svg width=\"432pt\" height=\"288pt\">")["width"] == 576
+    @test attributes("<svg xmlns='a' width='600' height='400'>")["width"] == 600
+    @test attributes("<svg width=\"12.4px\">")["width"] == 12
+    @test attributes("<svg width=\"432pt\">"; width=100)["width"] == 100
+    for root in ("<svg width=\"100%\">", "<svg width=\"6in\">", "<svg stroke-width=\"2\">")
+        @test !haskey(attributes(root), "width")
+    end
+end
+
+struct FakeRetinaPNG
+    markup::String
+end
+Base.show(io::IO, ::MIME"image/png", ::FakeRetinaPNG) = write(io, UInt8[0x89, 0x50])
+Base.show(io::IO, ::MIME"text/html", p::FakeRetinaPNG) = print(io, p.markup)
+
+@testset "intended width of a high resolution PNG" begin
+    sized(markup; kwargs...) = figure_with_alt(FakeRetinaPNG(markup), "dots"; kwargs...)
+    makie = sized("<img width=300 height=220 style='height: auto;' src=\"data:,\">")
+    @test makie.content.attributes["width"] == 300
+    @test sized("<img src='a.png' width=\"40\"/>").content.attributes["width"] == 40
+    @test sized("<img width=300 src='a.png'>"; width=100).content.attributes["width"] == 100
+    for markup in ("<img width=\"50%\">", "<img data-width=9>", "<div><img width=9></div>")
+        @test !haskey(sized(markup).content.attributes, "width")
+    end
+    huge = "src='" * "a"^(3 * 10^7) * "'"
+    @test !haskey(sized("<img $huge>").content.attributes, "width")
+    @test sized("<img width=7 $huge>").content.attributes["width"] == 7
+end
+
+struct FakeBoth end
+Base.show(io::IO, ::MIME"image/svg+xml", ::FakeBoth) = print(io, "<svg></svg>")
+Base.show(io::IO, ::MIME"text/html", ::FakeBoth) = print(io, "<div class=both></div>")
+
+@testset "interactive keyword" begin
+    @test occursin("<img", html(figure_with_alt(FakeBoth(), "a")))
+    out = html(figure_with_alt(FakeBoth(), "a"; interactive=true))
+    @test occursin("<div class=both>", out)
+    @test occursin(r"<figure[^>]*aria-label=.a", out)
+    @test !occursin("<img", out)
+    @test_throws ArgumentError figure_with_alt(FakeBoth(), "a"; interactive=true, width=100)
+    @test_throws ArgumentError figure_with_alt(FakeBoth(); interactive=true, decorative=true)
+    @test_throws ArgumentError figure_with_alt(FakePlot(), "a"; interactive=true)
+    resource = PlutoUI.Resource("https://example.org/duck.png")
+    @test_throws ArgumentError figure_with_alt(resource, "a"; interactive=true)
+end
+
+struct FakePart end
+Base.show(io::IO, ::MIME"text/plain", ::FakePart) = print(io, "<Axes>", "x"^500)
+
+@testset "unshowable object is identified" begin
+    message = try
+        figure_with_alt(FakePart(), "axes")
+    catch err
+        sprint(showerror, err)
+    end
+    @test occursin("FakePart: <Axes>", message)
+    @test occursin("Pass the whole figure", message)
+    @test !occursin("x"^100, message)
+end
+
+# PNG four times as wide, in pixels, as the figure is meant to appear.
+struct FakeBothImages end
+Base.show(io::IO, ::MIME"image/svg+xml", ::FakeBothImages) = print(io, "<svg width=\"300\"></svg>")
+Base.show(io::IO, ::MIME"image/png", ::FakeBothImages) = write(io, UInt8[0x89, 0x50])
+
+@testset "format keyword" begin
+    figure(p; kwargs...) = figure_with_alt(p, "dots"; kwargs...)
+    @test occursin("data:image/svg+xml;base64,", html(figure(FakeBothImages())))
+    png = figure(FakeBothImages(); format=:png)
+    @test startswith(png.content.src, "data:image/png;base64,")
+    # It appears at the same size as the SVG it replaces.
+    @test png.content.attributes["width"] == 300
+    @test figure(FakeBothImages(); format=:png, width=50).content.attributes["width"] == 50
+    retina = FakeRetinaPNG("<img width=300 src='a.png'>")
+    @test figure(retina; format=:png).content.attributes["width"] == 300
+    # A large SVG is kept when it is asked for.
+    svg = figure(FakeBigPlot(2^21 + 1); format=:svg)
+    @test startswith(svg.content.src, "data:image/svg+xml;base64,")
+    @test_throws "cannot be shown as image/png" figure(FakePlot(); format=:png)
+    @test_throws "cannot be shown as image/svg+xml" figure(FakePNG(); format=:svg)
+    @test_throws "cannot be shown as image/png" figure(FakeInteractive(); format=:png)
+    @test_throws ":png or :svg" figure(FakeBothImages(); format=:jpg)
+    @test_throws "format" figure(FakeBoth(); format=:svg, interactive=true)
+    resource = PlutoUI.Resource("https://example.org/duck.png")
+    @test_throws "format" figure(resource; format=:png)
+end
+
+# Browsers do not compute a description from the contents of a closed `<details>`, but they
+# do from an element which is itself `hidden`.
+@testset "description while collapsed" begin
+    for p in (FakePlot(), FakeInteractive())
+        out = html(figure_with_alt(p, "a"; description="Long story"))
+        id = match(r"aria-describedby=.(ptt-description-\w+)", out)[1]
+        @test occursin(Regex("<div id=.$id. hidden[^>]*>Long story</div>"), out)
+        @test occursin(r"<details>.*<div>Long story</div></details>"s, out)
+        @test count("id=", out) == count(r"id=.ptt-description", out) == 1
+    end
+    @test !occursin("hidden", html(figure_with_alt(FakePlot(), "a")))
+end

@@ -27,7 +27,7 @@ editor chrome and notebook UI are out of scope (see [Pluto.jl](https://github.co
 | `blockquote` | 1.1.1 Non-text Content | Quote marks moved from CSS `content: open-quote`/`close-quote` (inconsistent screen reader behavior) to real `<span aria-hidden="true">` text. |
 | `ChooseDisplayMode`, `WidthOverDocs` | 2.4.7 Focus Visible | Checkboxes now show a `:focus-visible` outline for keyboard navigation. |
 | `aside` | 1.3.1 Info and Relationships | Added `aria-label="Aside"`, and a docstring note that `aside` content should be supplementary/non-critical (see below). |
-| `figure_with_alt(p, alt)` (new) | [1.1.1 Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content) | Shows a plot or image as `<img alt>` inside `<figure>`, with an optional caption and a longer description. Interactive HTML, such as `plotly()` figures, stays interactive inside a `<figure aria-label>`. |
+| `figure_with_alt(p, alt)` (new) | [1.1.1 Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content) | Shows a plot or image as `<img alt>` inside `<figure>`, with an optional caption and a longer description, which assistive technology is given even while it is collapsed. Large SVGs are replaced by PNG (or choose with `format`). Interactive HTML, such as `plotly()` figures, stays interactive inside a `<figure aria-label>`. |
 
 ## Compatibility notes
 
