@@ -584,6 +584,25 @@ PlutoTeachingTools.jl has been updated to meet WCAG 2.1 AA accessibility require
 See accessibility.md in the repository for full details, including one return-type change.  If you notice accessibility issues, please submit an issue and/or pull request, so we can make PlutoTeachingTools.jl even better.
 """
 
+# ╔═╡ 7d2c1f0a-3b8e-4c57-9a61-2f4d8e0b5c13
+md"""
+## Figures with alternative text
+
+`figure_with_alt(p, alt; caption, description)` shows a plot or image with a text alternative for screen reader users.
+"""
+
+# ╔═╡ a94e6b52-0c1d-4f73-8e2a-5b7d9c3f1e08
+if isdefined(PlutoTeachingTools, :figure_with_alt)
+	PlutoTeachingTools.figure_with_alt(
+		PlutoUI.Resource("https://julialang.org/assets/infra/logo.svg"),
+		"Julia logo: the word julia with three colored dots above it";
+		caption="An image resource with alternative text",
+		width=200,
+	)
+else
+	md"`figure_with_alt` needs PlutoTeachingTools 0.5.1 or later."
+end
+
 # ╔═╡ 00000000-0000-0000-0000-000000000001
 PLUTO_PROJECT_TOML_CONTENTS = """
 [deps]
@@ -1191,5 +1210,7 @@ version = "1.64.0+1"
 # ╠═5985de1c-a429-4449-87c2-3eb6d5bfb247
 # ╟─3a1fcd79-f7bf-4285-91dd-57b6a5af3713
 # ╟─ec6b46eb-8051-4ff8-a374-8baa51717f88
+# ╟─7d2c1f0a-3b8e-4c57-9a61-2f4d8e0b5c13
+# ╠═a94e6b52-0c1d-4f73-8e2a-5b7d9c3f1e08
 # ╟─00000000-0000-0000-0000-000000000001
 # ╟─00000000-0000-0000-0000-000000000002

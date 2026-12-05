@@ -1,6 +1,6 @@
 # Accessibility
 
-This document describes the WCAG 2.1 Level AA accessibility fixes made to PlutoTeachingTools.jl,
+This document describes the WCAG 2.2 Level AA accessibility fixes made to PlutoTeachingTools.jl,
 what changed under the hood, and what (if anything) that means for existing notebooks.
 
 Scope: this covers markup and styling that PlutoTeachingTools.jl itself generates. Pluto.jl's
@@ -27,6 +27,7 @@ editor chrome and notebook UI are out of scope (see [Pluto.jl](https://github.co
 | `blockquote` | 1.1.1 Non-text Content | Quote marks moved from CSS `content: open-quote`/`close-quote` (inconsistent screen reader behavior) to real `<span aria-hidden="true">` text. |
 | `ChooseDisplayMode`, `WidthOverDocs` | 2.4.7 Focus Visible | Checkboxes now show a `:focus-visible` outline for keyboard navigation. |
 | `aside` | 1.3.1 Info and Relationships | Added `aria-label="Aside"`, and a docstring note that `aside` content should be supplementary/non-critical (see below). |
+| `figure_with_alt(p, alt)` (new) | [1.1.1 Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content) | Shows a plot or image as `<img alt>` inside `<figure>`, with an optional caption and a longer description. |
 
 ## Compatibility notes
 
