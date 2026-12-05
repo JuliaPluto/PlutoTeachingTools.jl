@@ -53,7 +53,8 @@ end
     @test_throws ArgumentError figure_with_alt(FakePlot())
     @test_throws ArgumentError figure_with_alt(FakePlot(); alt="  ")
     @test occursin(r"alt=(''|\"\")", html(figure_with_alt(FakePlot(); decorative=true)))
-    @test_logs (:warn, r"150 characters") figure_with_alt(FakePlot(); alt="a"^151)
+    @test_logs (:warn, r"500 characters") figure_with_alt(FakePlot(); alt="a"^501)
+    @test_logs figure_with_alt(FakePlot(); alt="a"^500)
     @test_throws ArgumentError figure_with_alt(1.0; alt="a number")
 end
 

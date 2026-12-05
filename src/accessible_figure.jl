@@ -120,8 +120,8 @@ function figure_with_alt(
             ),
         )
     end
-    if length(alt) > 150
-        @warn "alt text is longer than 150 characters. Consider moving details to the `description` keyword." maxlog = 1
+    if length(alt) > 500
+        @warn "alt text is longer than 500 characters. Consider moving details to the `description` keyword." maxlog = 1
     end
     content = if !interactive
         figure_content(p, decorative, width, format)
