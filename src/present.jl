@@ -120,7 +120,7 @@ function ChooseDisplayMode(;
         name="present-mode"
         onclick="present()"
         $(checked_present_mode)>
-<label for="present_mode">
+<label for="present-mode">
         $(present_mode_str(lang))
 </label>
 

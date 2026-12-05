@@ -22,4 +22,10 @@ end
     @test occursin("#width-over-livedocs:focus-visible", html_str)
     @test occursin("#present-mode:focus-visible", html_str)
     @test occursin("outline", html_str)
+    # WCAG 1.3.1 / 4.1.2: each label must point at an existing checkbox, or the checkbox
+    # has no accessible name and clicking the text does nothing.
+    ids = [m[1] for m in eachmatch(r"\sid=\"([^\"]+)\"", html_str)]
+    targets = [m[1] for m in eachmatch(r"<label for=\"([^\"]+)\"", html_str)]
+    @test targets == ["width-over-livedocs", "present-mode"]
+    @test issubset(targets, ids)
 end
