@@ -73,6 +73,9 @@ The package can only check that `alt` exists, not that it is useful.
   ([WCAG 1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color)).
 
 # Using the result
+- Some figures, such as those from Gadfly.jl, have a transparent background and can be hard
+  to read in Pluto's dark theme. Set an opaque background in the plotting package, for
+  example `Theme(background_color="white")`.
 - To bind the value of an interactive figure, such as with PlutoPlotly.jl, bind first and then
   wrap, in one cell. `@bind x figure_with_alt(p, alt)` leaves `x` as `nothing`.
   ```julia
