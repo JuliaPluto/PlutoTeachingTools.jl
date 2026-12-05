@@ -9,6 +9,25 @@ Base.show(io::IO, ::MIME"image/png", ::FakePNG) = write(io, UInt8[0x89, 0x50])
 
 html(x) = repr(MIME"text/html"(), x)
 
+struct FakeInteractive end
+function Base.show(io::IO, ::MIME"text/html", ::FakeInteractive)
+    return print(io, "<div class=interactive data-context=\"", get(io, :probe, "none"), "\"></div>")
+end
+
+@testset "interactive HTML" begin
+    figure = figure_with_alt(FakeInteractive(), "A surface"; caption="Cap", description="Long")
+    out = sprint(show, MIME"text/html"(), figure; context=:probe => "passed")
+    @test occursin(r"<figure[^>]*aria-label=.A surface", out)
+    # The content is shown on the display's own `io`, not converted to an image.
+    @test occursin("class=interactive data-context=\"passed\"", out)
+    @test !occursin("<img", out)
+    @test occursin("<figcaption", out)
+    @test occursin("<details", out)
+    @test_throws ArgumentError figure_with_alt(FakeInteractive(); decorative=true)
+    @test_throws ArgumentError figure_with_alt(FakeInteractive(), "a"; width=100)
+    @test repr(MIME"text/plain"(), figure) == "A surface"
+end
+
 @testset "image from a plot" begin
     out = html(figure_with_alt(FakePlot(); alt="A \"quoted\" <b> description"))
     @test occursin("<figure", out)
