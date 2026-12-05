@@ -1,6 +1,6 @@
 # Accessibility
 
-This document describes the WCAG 2.2 Level AA accessibility fixes made to PlutoTeachingTools.jl,
+This document describes the WCAG 2.1 Level AA accessibility fixes made to PlutoTeachingTools.jl,
 what changed under the hood, and what (if anything) that means for existing notebooks.
 
 Scope: this covers markup and styling that PlutoTeachingTools.jl itself generates. Pluto.jl's
