@@ -189,8 +189,8 @@ Base.show(io::IO, ::MIME"image/png", ::FakeBothImages) = write(io, UInt8[0x89, 0
     @test occursin("data:image/svg+xml;base64,", html(figure(FakeBothImages())))
     png = figure(FakeBothImages(); format=:png)
     @test startswith(png.content.src, "data:image/png;base64,")
-    # It appears at the same size as the SVG it replaces.
-    @test png.content.attributes["width"] == 300
+    # The SVG is not rendered to find a width, so the PNG has its own size.
+    @test !haskey(png.content.attributes, "width")
     @test figure(FakeBothImages(); format=:png, width=50).content.attributes["width"] == 50
     retina = FakeRetinaPNG("<img width=300 src='a.png'>")
     @test figure(retina; format=:png).content.attributes["width"] == 300
@@ -228,4 +228,34 @@ Base.show(::IO, ::MIME"image/png", ::FakeSilentFailure) = nothing
     figure(; kwargs...) = figure_with_alt(FakeSilentFailure(), "a"; kwargs...)
     @test_throws "as image/svg+xml wrote nothing" figure()
     @test_throws "as image/png wrote nothing" figure(; format=:png)
+end
+
+# PNG works, SVG fails, and `text/html` is made from the SVG, as for some Plots.jl backends.
+struct FakeBrokenSVG
+    svg_calls::Base.RefValue{Int}
+end
+function Base.show(::IO, ::MIME"image/svg+xml", p::FakeBrokenSVG)
+    p.svg_calls[] += 1
+    return error("SVG renderer failed")
+end
+Base.show(io::IO, ::MIME"image/png", ::FakeBrokenSVG) = write(io, UInt8[0x89, 0x50])
+Base.show(io::IO, ::MIME"text/html", p::FakeBrokenSVG) = show(io, MIME"image/svg+xml"(), p)
+
+struct FakeBrokenHTML end
+Base.show(io::IO, ::MIME"image/png", ::FakeBrokenHTML) = write(io, UInt8[0x89, 0x50])
+Base.show(::IO, ::MIME"text/html", ::FakeBrokenHTML) = error("HTML renderer failed")
+
+@testset "width discovery is optional" begin
+    p = FakeBrokenSVG(Ref(0))
+    figure = figure_with_alt(p, "dots"; format=:png)
+    @test startswith(figure.content.src, "data:image/png;base64,")
+    @test !haskey(figure.content.attributes, "width")
+    @test p.svg_calls[] == 0
+    @test figure_with_alt(p, "dots"; format=:png, width=50).content.attributes["width"] == 50
+    @test p.svg_calls[] == 0
+    for kwargs in ((;), (; format=:png))
+        figure = figure_with_alt(FakeBrokenHTML(), "dots"; kwargs...)
+        @test startswith(figure.content.src, "data:image/png;base64,")
+        @test !haskey(figure.content.attributes, "width")
+    end
 end

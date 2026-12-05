@@ -57,7 +57,9 @@ in Pluto. The image is used unless `interactive=true`, which keeps tooltips and 
 - `decorative`: the image carries no information, so assistive technology should skip it.
 - `width`: image width, as in the HTML `width` attribute. The image never exceeds its container.
 - `format`: `:png` or `:svg` to choose the image type, instead of the automatic choice
-  described above. Plots.jl's `fmt=:png` does not have this effect.
+  described above. Plots.jl's `fmt=:png` does not have this effect. With `:png` the SVG is
+  not rendered, so a high resolution PNG of a figure which also offers SVG is shown at its
+  own size, up to the width of its container. Pass `width` to choose another.
 - `interactive`: show `p` as `text/html` even if it can also be shown as an image.
 
 # Writing alternative text
@@ -203,10 +205,10 @@ function render_image(p, ::Nothing, width)
         if length(bytes) <= MAX_SVG_BYTES || !showable(png, p)
             return svg, bytes, width
         end
-        return png, render(png, p), width === nothing ? png_width(p, bytes) : width
+        return png, render(png, p), width === nothing ? svg_width(bytes) : width
     end
     if showable(png, p)
-        return png, render(png, p), width === nothing ? png_width(p, nothing) : width
+        return png, render(png, p), width === nothing ? png_width(p) : width
     end
     # GIF comes after PNG and keeps animations, which as HTML would have an unnamed image.
     gif = MIME"image/gif"()
@@ -227,8 +229,7 @@ function render_image(p, format::Symbol, width)
     end
     bytes = render(mime, p)
     if format === :png && width === nothing
-        svg = MIME"image/svg+xml"()
-        width = png_width(p, showable(svg, p) ? render(svg, p) : nothing)
+        width = png_width(p)
     end
     return mime, bytes, width
 end
@@ -237,13 +238,6 @@ function render(mime::MIME, p)
     buffer = IOBuffer()
     show(buffer, mime, p)
     return take!(buffer)
-end
-
-# A high resolution PNG has more pixels than the figure is meant to appear wide. The width
-# comes from the figure's SVG if there is one, and otherwise from its own `<img>` markup.
-function png_width(p, svg::Union{AbstractVector{UInt8},Nothing})
-    width = svg === nothing ? nothing : svg_width(svg)
-    return width === nothing ? img_width(p) : width
 end
 
 # Width of an SVG document in CSS pixels, or `nothing` if its root element gives none in a
@@ -257,11 +251,21 @@ function svg_width(bytes::AbstractVector{UInt8})
     return round(Int, parse(Float64, something(found[1])) * pixels_per_unit)
 end
 
-# Makie, for example, states the intended width only in the `<img>` it writes as `text/html`.
-function img_width(p)
-    showable(MIME"text/html"(), p) || return nothing
+# A high resolution PNG has more pixels than the figure is meant to appear wide. Makie, for
+# example, states the intended width in the `<img>` it writes as `text/html`. Looking for it
+# is optional, so it must not cost an SVG rendering (the `text/html` of an object which
+# offers SVG may be made from it) or lose a PNG which works.
+function png_width(p)
+    html = MIME"text/html"()
+    (showable(MIME"image/svg+xml"(), p) || !showable(html, p)) && return nothing
     # Searching all of a large data URI can exceed the regex engine's match limit.
-    start = first(sprint(show, MIME"text/html"(), p), 1000)
+    start = try
+        first(sprint(show, html, p), 1000)
+    catch err
+        err isa InterruptException && rethrow()
+        @debug "figure_with_alt: no width from text/html" exception = (err, catch_backtrace())
+        return nothing
+    end
     found = match(r"\A\s*<img\s(?:[^>]*?\s)?width=[\"']?(\d+)(?=[\"'\s/>])", start)
     return found === nothing ? nothing : parse(Int, something(found[1]))
 end
