@@ -37,6 +37,9 @@ yays(lang::AbstractLanguage) = @error "Please define a translation."
 correct_str(lang::AbstractLanguage) = @error "Please define a translation."
 todo_str(lang::AbstractLanguage) = @error "Please define a translation."
 
+# accessible_figure.jl
+figure_description_str(lang::AbstractLanguage) = @error "Please define a translation."
+
 function check_type_isa_missing_text_str(sym, lang::AbstractLanguage)
     @error "Please define a translation."
 end

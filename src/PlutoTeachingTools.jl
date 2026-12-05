@@ -4,6 +4,7 @@ import PlutoUI
 using PlutoUI.ExperimentalLayout: Div
 using Markdown: @md_str, MD, Admonition, LaTeX
 using HypertextLiteral: @htl, @htl_str
+using Base64: base64encode # used in accessible_figure.jl
 using Downloads: download # used in robustlocalresouce.jl
 using PlutoUI: Resource, LocalResource # used in robustlocalresouce.jl
 using PlutoUI: combine # used in footnotes.jl
@@ -41,6 +42,9 @@ export @widemath_str
 
 include("aside.jl")
 export aside, set_aside_width
+
+include("accessible_figure.jl")
+export figure_with_alt
 
 include("robustlocalresource.jl")
 export RobustLocalResource

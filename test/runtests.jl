@@ -37,6 +37,10 @@ using Markdown
         @test_nowarn (f(x)=x; func_not_defined(f))
     end
 
+    @testset "Accessible figures" begin
+        include("accessible_figure.jl")
+    end
+
     @testset "aside" begin
         include("aside.jl")
     end

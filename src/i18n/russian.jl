@@ -22,6 +22,7 @@ PlutoTeachingTools.answer_boxlabel_str(lang::Russian) = "Ответ"
 PlutoTeachingTools.almost_str(lang::Russian) = "Почти правильно!"
 PlutoTeachingTools.warning_box_str(lang::Russian) = "Внимание:"
 PlutoTeachingTools.question_box_str(lang::Russian) = "Вопрос:"
+PlutoTeachingTools.figure_description_str(lang::Russian) = "Описание рисунка" # TODO: verify translation
 PlutoTeachingTools.danger_str(lang::Russian) = "Осторожно!"
 PlutoTeachingTools.keyconcept_str(lang::Russian) = "🎯 Ключевое понятие"
 function PlutoTeachingTools.still_missing_str(lang::Russian)
