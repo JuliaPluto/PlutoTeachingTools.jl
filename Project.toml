@@ -1,7 +1,7 @@
 name = "PlutoTeachingTools"
 uuid = "661c6b06-c737-4d37-b85c-46df65de6f69"
 authors = ["Eric Ford <ebf11@psu.edu> and contributors"]
-version = "0.5.1"
+version = "0.5.2"
 
 [deps]
 Base64 = "2a0f44e3-6c83-55bd-87e4-b1978d98bd5f"
@@ -17,5 +17,5 @@ Downloads = "<0.0.1, 0.1, 0.2, 1"
 HypertextLiteral = "0.9, 1.0"
 Latexify = "0.15, 0.16"
 Markdown = "<0.0.1, 1"
-PlutoUI = "0.7.56"
+PlutoUI = "0.7.81"
 julia = "1.6"

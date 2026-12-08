@@ -271,6 +271,16 @@ if !ismissing(responce_1) && responce_1 == 42
     PlutoTeachingTools.confetti()
 end
 
+# ╔═╡ 957ec770-ab5b-4b0b-a38d-46834d96fb68
+if isdefined(PlutoTeachingTools, :expected_failure)
+	# Naming the exception type keeps other mistakes visible as ordinary errors
+	PlutoTeachingTools.expected_failure(DomainError) do
+		sqrt(-1.0)
+	end
+else
+	md"`expected_failure` needs a newer release of PlutoTeachingTools."
+end
+
 # ╔═╡ 7596325b-7a1b-4fad-bac3-ae6743e3f8dd
 md"""# Robust Local Resources"""
 
@@ -1194,6 +1204,7 @@ uuid = "23338594-aafe-5451-b93e-139f81909106"
 # ╠═c8811462-874c-47da-bb34-797234046fdf
 # ╠═40155961-e8bb-41d1-bf54-178cf2a0c524
 # ╠═957ec770-ab5b-4b0b-a38d-46834d96fa68
+# ╠═957ec770-ab5b-4b0b-a38d-46834d96fb68
 # ╟─7596325b-7a1b-4fad-bac3-ae6743e3f8dd
 # ╟─e02ed182-69f7-4c64-9172-f8c9f77c76ed
 # ╠═2bfcfe6d-221e-4619-b794-92e44494460b

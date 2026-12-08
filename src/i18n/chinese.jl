@@ -85,6 +85,9 @@ PlutoTeachingTools.check_type_eq_correct_str(sym, lang::Chinese) = md"$sym 类�
 
 # other.jl
 PlutoTeachingTools.full_width_mode_str(lang::Chinese) = "全屏模式"
+PlutoTeachingTools.expected_failure_str(lang::Chinese) = "预期失败"
+PlutoTeachingTools.expected_failure_text_str(lang::Chinese) = "代码预期会失败，但实际上成功执行了。"
+PlutoTeachingTools.expected_error_message_str(lang::Chinese) = "预期错误信息"
 
 # present.jl
 PlutoTeachingTools.present_str(lang::Chinese) = "演示"
