@@ -1,7 +1,7 @@
 module PlutoTeachingTools
 
 import PlutoUI
-using PlutoUI.ExperimentalLayout: Div
+using PlutoUI.ExperimentalLayout: Div, embed_display
 using Markdown: @md_str, MD, Admonition, LaTeX
 using HypertextLiteral: @htl, @htl_str
 using Base64: base64encode # used in accessible_figure.jl

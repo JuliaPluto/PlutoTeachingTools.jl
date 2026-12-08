@@ -102,38 +102,66 @@ function confetti()
 end
 
 """
-	expected_failure(f)
+    expected_failure(f, exception_type=Any; lang)
 
-Run the function `f`, and if it throws an error, displays just the error message similar
-to how Pluto renders errors. If it does not throw an error, display a warning in a yellow box.
+Show the error thrown by `f` as intentional, so that students don't mistake a
+deliberate failure in a lesson for a broken notebook. If `f` returns normally, a
+warning says so.
+
+Pass `exception_type` to keep an unrelated mistake, such as a misspelled name, from
+passing as the intended error: anything that is not an `exception_type` is rethrown.
+`InterruptException` is always rethrown, so that cells can still be stopped.
 
 ```julia
-expected_failure() do
-	error("This is an error message")
+expected_failure(DomainError) do
+    sqrt(-1.0)
 end
 ```
 """
-function expected_failure(f; lang::AbstractLanguage=default_language[])
-	try
-		f()
-		MD(Admonition("warning", expected_failure_str(lang), [
-			text_to_content(expected_failure_text_str(lang))
-		]))
-	catch e
-		str = sprint() do io
-			showerror(IOContext(io, :color=>true), e)
-		end
-		@htl """
-		<div>
-		<jlerror>
-		<div class="error-header">
-		<secret-h1>$(expected_error_message_str(lang))</secret-h1>
-		</div>
-		<header style='overflow: auto;'>
-		$(Main.PlutoRunner.embed_display(Text(str)))
-		</header>
-		</jlerror>
-		</div>
-		"""
-	end
+function expected_failure(
+    f, exception_type::Type=Any; lang::AbstractLanguage=default_language[]
+)
+    try
+        f()
+    catch e
+        (e isa InterruptException || !(e isa exception_type)) && rethrow()
+        return show_expected_error(e, lang)
+    end
+    warning = Admonition(
+        "warning",
+        expected_failure_str(lang),
+        [text_to_content(expected_failure_text_str(lang))],
+    )
+    return aria_live_status(MD(warning), lang)
+end
+
+struct ErrorMessage{E}
+    exception::E
+end
+
+# Decided at display time, because only then is it known whether Pluto is showing this.
+# Pluto's own text display renders the colors of the message.
+function Base.show(io::IO, m::MIME"text/html", message::ErrorMessage)
+    inside_pluto = get(io, :is_pluto, false)
+    text = sprint(showerror, message.exception; context=:color => inside_pluto)
+    return show(io, m, inside_pluto ? embed_display(Text(text)) : @htl("<pre>$(text)</pre>"))
+end
+
+# The Pluto display only works while Pluto is rendering the enclosing object, so this cannot
+# go through `aria_live_status`, which renders its content to a string first.
+function show_expected_error(e, lang::AbstractLanguage)
+    lang_code = get_language_code(lang)
+    # Julia's error messages are English whatever the notebook language is.
+    return @htl("""
+    <div lang=$(isempty(lang_code) ? nothing : lang_code) role="status" aria-live="polite" aria-atomic="true">
+    <jlerror>
+    <div class="error-header">
+    <secret-h1>$(expected_error_message_str(lang))</secret-h1>
+    </div>
+    <header style="overflow: auto;">
+    <div lang="en">$(ErrorMessage(e))</div>
+    </header>
+    </jlerror>
+    </div>
+    """)
 end
