@@ -1,0 +1,36 @@
+name: Contrib extras
+
+# Separate from the package tests: the extras in `contrib/` rely on Julia internals, so a
+# failure here means an extra needs attention, not that the package is broken.
+# Do not make these jobs required checks.
+on:
+    workflow_dispatch:
+    schedule:
+        - cron: '0 6 * * 1' # weekly, to catch changes in new Julia releases
+    push:
+        branches:
+            - main
+        paths:
+            - 'contrib/**'
+            - '.github/workflows/Contrib.yml'
+    pull_request:
+        paths:
+            - 'contrib/**'
+            - '.github/workflows/Contrib.yml'
+
+jobs:
+    uses_function:
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+
+        strategy:
+            fail-fast: false
+            matrix:
+                julia-version: ['lts', '1', 'pre']
+
+        steps:
+            - uses: actions/checkout@v7
+            - uses: julia-actions/setup-julia@v3
+              with:
+                  version: ${{ matrix.julia-version }}
+            - run: julia --color=yes contrib/test_uses_function.jl
