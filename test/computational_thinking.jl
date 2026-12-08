@@ -120,10 +120,12 @@ end
         @test result.passed == false
         result = check_type_isa(:x, "not an int", Int, ru) # exercises the Admonition-building branch
         @test has_lang(html_of(result.msg), "ru")
-        # Use a Vector{Type} `t` here: the scalar-`t` branch of check_type_eq has a
-        # pre-existing unrelated bug (references an undefined `type` variable) that
-        # is out of scope for this WCAG fix.
         result = check_type_eq(:x, 1.0, [Int], ru)
         @test has_lang(html_of(result.msg), "ru")
+        # A single expected type, rather than a vector, has its own message branch.
+        result = check_type_eq(:x, 1.0, Int, ru)
+        @test result.passed == false
+        @test has_lang(html_of(result.msg), "ru")
+        @test occursin(string(Int), html_of(result.msg))
     end
 end

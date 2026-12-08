@@ -386,7 +386,7 @@ function check_type_eq(sym::Symbol, var, t::Union{Type,Vector{Type},Vector{DataT
     elseif !type_eq(var, t) # (any(typeof(var) == t))
         passed = false
         if typeof(t) <: Type
-           text = PlutoTeachingTools.check_type_eq_wrong_type_single_text_str(sym, type, lang)
+           text = PlutoTeachingTools.check_type_eq_wrong_type_single_text_str(sym, t, lang)
         else
            text = PlutoTeachingTools.check_type_eq_wrong_type_multi_text_str(sym, lang)
            for tt in t

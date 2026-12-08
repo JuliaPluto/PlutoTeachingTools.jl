@@ -1,21 +1,12 @@
 
-aside_has_been_setup = false
-get_aside_has_been_setup()::Bool = aside_has_been_setup
-set_aside_has_been_setup(b::Bool=true) = aside_has_been_setup = b
-
-aside_width = 300
-get_aside_width()::Int64 = aside_width
+const default_aside_width = 300
 """
     set_aside_width(width::Integer)
 
-Return a style sheet setting the width, in pixels, of asides, so it must be the output of a
-cell to have an effect. It applies to the whole page, but each `aside` also carries the
-default 300 pixel style and the style later in the page wins, so put this cell below the
-last `aside`.
+Return a style sheet setting the width, in pixels, of every `aside` in the notebook, so it
+must be the output of a cell to have an effect. That cell can be anywhere.
 """
 function set_aside_width(width::Integer)
-    aside_width = width
-    set_aside_has_been_setup(true)
     @htl("""
       <style>
        @media (min-width: calc(700px + 30px + $(width)px)) {
@@ -24,7 +15,8 @@ function set_aside_width(width::Integer)
                   right: -11px;
                   width: 0px;
           }
-          aside.plutoui-aside-wrapper > div {
+          /* `body` outranks the default width that every `aside` carries */
+          body aside.plutoui-aside-wrapper > div {
                   width: $(width)px;
           }
        }
@@ -51,27 +43,16 @@ a clear description of the region. Because of this, content passed to
 that a reader needs in order to follow the main flow of the notebook.
 """
 function aside(x; v_offset::Integer=0)
-    width = get_aside_width()
-    if get_aside_has_been_setup()
-        @htl("""
-      <aside class="plutoui-aside-wrapper" aria-label="Aside" style="top: $(v_offset)px">
-      	<div>
-      	$(x)
-      	</div>
-      </aside>
-      """)
-    else
-        set_aside_has_been_setup(true)
-        @htl("""
+    @htl("""
      <style>
-      @media (min-width: calc(700px + 30px + $(width)px)) {
+      @media (min-width: calc(700px + 30px + $(default_aside_width)px)) {
          aside.plutoui-aside-wrapper {
                  position: absolute;
                  right: -11px;
                  width: 0px;
          }
          aside.plutoui-aside-wrapper > div {
-                 width: $(width)px;
+                 width: $(default_aside_width)px;
          }
       }
       </style>
@@ -81,5 +62,4 @@ function aside(x; v_offset::Integer=0)
       	</div>
       </aside>
       """)
-    end
 end
