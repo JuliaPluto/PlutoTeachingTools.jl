@@ -27,6 +27,7 @@ PlutoTeachingTools.answer_boxlabel_str(lang::Lang) where {Lang<:French} = "Répo
 PlutoTeachingTools.almost_str(lang::Lang) where {Lang<:French} = "Presque!"
 PlutoTeachingTools.warning_box_str(lang::Lang) where {Lang<:French} = "Attention:"
 PlutoTeachingTools.question_box_str(lang::Lang) where {Lang<:French} = "Question:"
+PlutoTeachingTools.figure_description_str(lang::Lang) where {Lang<:French} = "Description de la figure" # TODO: verify translation
 PlutoTeachingTools.danger_str(lang::Lang) where {Lang<:FrenchFormal} = "Méfiez-vous!"
 PlutoTeachingTools.danger_str(lang::Lang) where {Lang<:FrenchColloquial} = "Méfie-toi!"
 PlutoTeachingTools.keyconcept_str(lang::Lang) where {Lang<:French} = "🎯 Concept clé"

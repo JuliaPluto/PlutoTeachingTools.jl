@@ -18,6 +18,7 @@ PlutoTeachingTools.answer_boxlabel_str(lang::German) = "Antwort"
 PlutoTeachingTools.almost_str(lang::German) = "Fast am Ziel!"
 PlutoTeachingTools.warning_box_str(lang::German) = "Warnung:"
 PlutoTeachingTools.question_box_str(lang::German) = "Frage:"
+PlutoTeachingTools.figure_description_str(lang::German) = "Beschreibung der Abbildung" # TODO: verify translation
 PlutoTeachingTools.danger_str(lang::German) = "Achtung!"
 PlutoTeachingTools.keyconcept_str(lang::German) = "🎯 Schlüsselkonzept"
 PlutoTeachingTools.still_missing_str(lang::German) = "Fehlende Antwort"
