@@ -1,13 +1,13 @@
 ### A Pluto.jl notebook ###
-# v1.1.0
+# v1.0.4
 
 #> [frontmatter]
-#> license_url = "https://creativecommons.org/licenses/by-sa/4.0/"
-#> image = "https://avatars.githubusercontent.com/u/74617459?s=200&v=4"
-#> title = "PlutoTeachingTools.jl Examples"
 #> tags = ["basic", "julia", "pluto", "plutoteachingtools", "examples"]
+#> title = "PlutoTeachingTools.jl Examples"
+#> license_url = "https://creativecommons.org/licenses/by-sa/4.0/"
 #> date = "2024-09-24"
 #> description = "Demonstrates functions and patterns for making tutorials in Pluto with PlutoTeachingTools"
+#> image = "https://avatars.githubusercontent.com/u/74617459?s=200&v=4"
 #> license = "CC BY-SA 4.0"
 #> 
 #>     [[frontmatter.author]]
@@ -31,6 +31,13 @@ end
 
 # ╔═╡ dee4aa68-e5eb-4a8a-869f-867e61de5ec5
 using PlutoUI    # Provides widgets like Select
+
+# ╔═╡ 657c3eea-1ef6-11ed-3e82-5daad2bc19a1
+begin
+    using PlutoTeachingTools
+    # Optionally override default language choice (lang defined in widget above)
+	set_language!(PlutoTeachingTools.get_language(lang))
+end;
 
 # ╔═╡ 3f8dc975-b091-4dbe-bd48-c33236e61ece
 using LaTeXStrings
@@ -63,13 +70,6 @@ Language for common prompts: $(@bindname lang Select([
     "zh" => "Chinese/中文",
 ]))
 """  # Copied from src/i8n/i8n.jl since needed before loading PlutoTeachingTools
-
-# ╔═╡ 657c3eea-1ef6-11ed-3e82-5daad2bc19a1
-begin
-    using PlutoTeachingTools
-    # Optionally override default language choice (lang defined in widget above)
-	set_language!(PlutoTeachingTools.get_language(lang))
-end;
 
 # ╔═╡ d173896e-021a-4b2c-b913-62c5a2320341
 md"""
@@ -272,13 +272,9 @@ if !ismissing(responce_1) && responce_1 == 42
 end
 
 # ╔═╡ 957ec770-ab5b-4b0b-a38d-46834d96fb68
-if isdefined(PlutoTeachingTools, :expected_failure)
-	# Naming the exception type keeps other mistakes visible as ordinary errors
-	PlutoTeachingTools.expected_failure(DomainError) do
-		sqrt(-1.0)
-	end
-else
-	md"`expected_failure` needs a newer release of PlutoTeachingTools."
+# Naming the exception type keeps other mistakes visible as ordinary errors
+expected_failure(DomainError) do
+	sqrt(-1.0)
 end
 
 # ╔═╡ 7596325b-7a1b-4fad-bac3-ae6743e3f8dd
@@ -623,7 +619,7 @@ ShortCodes = "f62ebe17-55c5-4640-972f-b59c0dd11ccf"
 LaTeXStrings = "~1.4.1"
 MarkdownLiteral = "~0.1.5"
 PlutoLinks = "~0.1.8"
-PlutoTeachingTools = "~0.5.1"
+PlutoTeachingTools = "~0.5.2"
 PlutoUI = "~0.7.83"
 ShortCodes = "~0.4.3"
 """
@@ -634,7 +630,7 @@ PLUTO_MANIFEST_TOML_CONTENTS = """
 
 julia_version = "1.13.4"
 manifest_format = "2.1"
-project_hash = "66ed4fa89f83d9c2370817099a5da86725cdf7d3"
+project_hash = "75737b67775f565e25ed1f24b929b2de37b8084f"
 
 [[deps.AbstractPlutoDingetjes]]
 git-tree-sha1 = "e71ee7b4aa06b045259a7d6101e1cb45ad140bce"
@@ -961,10 +957,10 @@ version = "0.1.8"
 
 [[deps.PlutoTeachingTools]]
 deps = ["Base64", "Downloads", "HypertextLiteral", "Latexify", "Markdown", "PlutoUI"]
-git-tree-sha1 = "29fcd94008800b7bb09f23da1667a88b48036839"
+git-tree-sha1 = "4fc119e7838786efd3b512fcb8bc536beb5dc637"
 registries = "General"
 uuid = "661c6b06-c737-4d37-b85c-46df65de6f69"
-version = "0.5.1"
+version = "0.5.2"
 
 [[deps.PlutoUI]]
 deps = ["AbstractPlutoDingetjes", "Base64", "ColorTypes", "Dates", "Downloads", "FixedPointNumbers", "Hyperscript", "HypertextLiteral", "IOCapture", "InteractiveUtils", "Logging", "MIMEs", "Markdown", "Random", "Reexport", "URIs", "UUIDs"]
