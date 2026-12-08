@@ -363,13 +363,8 @@ function check_type_isa(sym::Symbol, var, t::Union{Type,Vector{Type},Vector{Data
            text = text * "\$t."
         else
            text = text * PlutoTeachingTools.check_type_isa_wrong_type_one_of_text_str(lang) * " "
-           for tt in t
-              if tt == last(t)
-                 text = text * " " * PlutoTeachingTools.check_type_isa_wrong_type_or_text_str(lang) * " \$t."
-              else
-                 text = text * " \$t,"
-              end
-           end
+           or = PlutoTeachingTools.check_type_isa_wrong_type_or_text_str(lang)
+           text = text * join(t, ", ", " \$or ") * "."
         end
         msg = PlutoTeachingTools.wrap_lang(Markdown.Admonition("danger", PlutoTeachingTools.check_type_isa_type_error_str(sym, lang), [Markdown.parse(text)]), lang)
     else
@@ -389,13 +384,8 @@ function check_type_eq(sym::Symbol, var, t::Union{Type,Vector{Type},Vector{DataT
            text = PlutoTeachingTools.check_type_eq_wrong_type_single_text_str(sym, t, lang)
         else
            text = PlutoTeachingTools.check_type_eq_wrong_type_multi_text_str(sym, lang)
-           for tt in t
-              if tt == last(t)
-                 text = text * " " * PlutoTeachingTools.check_type_isa_wrong_type_or_text_str(lang) * " \$t."
-              else
-                 text = text * " \$t,"
-              end
-           end
+           or = PlutoTeachingTools.check_type_isa_wrong_type_or_text_str(lang)
+           text = text * join(t, ", ", " \$or ") * "."
         end
         #text = md"The type of \$sym should be \$t."
         msg = PlutoTeachingTools.wrap_lang(Markdown.Admonition("danger", PlutoTeachingTools.check_type_eq_type_error_str(lang), [Markdown.parse(text)]), lang)
