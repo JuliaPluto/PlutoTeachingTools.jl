@@ -16,6 +16,7 @@ PlutoTeachingTools.answer_boxlabel_str(lang::Chinese) = "答案"
 PlutoTeachingTools.almost_str(lang::Chinese) = "差不多了!"
 PlutoTeachingTools.warning_box_str(lang::Chinese) = "警告:"
 PlutoTeachingTools.question_box_str(lang::Chinese) = "问题:"
+PlutoTeachingTools.figure_description_str(lang::Chinese) = "图片说明" # TODO: verify translation
 PlutoTeachingTools.danger_str(lang::Chinese) = "危险:"
 PlutoTeachingTools.keyconcept_str(lang::Chinese) = "🎯 核心概念"
 PlutoTeachingTools.still_missing_str(lang::Chinese) = "缺少回应"
