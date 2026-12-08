@@ -1,12 +1,24 @@
 
 # Borrowed/adapted from https://andreaskroepelin.de/blog/plutoslides/
 
-# Deprecated since Pluto now has a present button at top
+"""
+    present_button([lang])
+
+Button that toggles Pluto's presentation mode. Deprecated, since Pluto now has its own
+present button.
+
+- `lang`: language of the built-in strings. Defaults to the one set by `set_language!`.
+"""
 function present_button(lang::AbstractLanguage=default_language[])
     txt = present_str(lang)
     htl"<button onclick='present()'>$txt</button>"
 end
 
+"""
+    Foldable(title, content)
+
+Show `content` behind a clickable `title`, so that readers choose when to see it.
+"""
 Foldable(title, content) = details(title, content)
 
 """
@@ -54,15 +66,45 @@ function Columns(cols...; widths=nothing, gap=2)
     return Div(children; style=Dict("display" => "flex", "flex-direction" => "row"))
 end
 
+"""
+    TwoColumn(a, b; [widths, gap])
+
+Two side-by-side columns. The keywords are those of `Columns`.
+"""
 TwoColumn(a, b; kwargs...) = Columns(a, b; kwargs...)
 
+"""
+    ThreeColumn(a, b, c; [widths, gap])
+
+Three side-by-side columns. The keywords are those of `Columns`.
+"""
 ThreeColumn(a, b, c; kwargs...) = Columns(a, b, c; kwargs...)
 
+"""
+    TwoColumnWideLeft(a, b; [widths, gap])
+
+Two columns with the left one about twice as wide (`widths=[66, 34]`). The keywords are those of `Columns`.
+"""
 TwoColumnWideLeft(a, b; kwargs...) = Columns(a, b; widths=[66, 34], kwargs...)
 
+"""
+    TwoColumnWideRight(a, b; [widths, gap])
+
+Two columns with the right one about twice as wide (`widths=[34, 66]`). The keywords are those of `Columns`.
+"""
 TwoColumnWideRight(a, b; kwargs...) = Columns(a, b; widths=[34, 66], kwargs...)
 
-""" Provides checkbox to toggle full width and present mode. """
+"""
+    ChooseDisplayMode(; [wide, present, lang])
+
+Checkboxes that let the reader switch between full width and normal width, and toggle
+presentation mode.
+
+- `wide`: start in full width. Default `false`.
+- `present`: show the presentation checkbox as already ticked. This does not itself start
+  presentation mode. Default `false`.
+- `lang`: language of the built-in strings. Defaults to the one set by `set_language!`.
+"""
 function ChooseDisplayMode(;
     wide::Bool=false, present::Bool=false, lang::AbstractLanguage=default_language[]
 )  # Adapted from PlutoThemes.jl

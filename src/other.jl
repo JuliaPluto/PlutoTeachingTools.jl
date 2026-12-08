@@ -1,4 +1,12 @@
-""" Provides checkbox to toggle full width versus narrow with column for LiveDocs """
+"""
+    WidthOverDocs([enabled, wide, lang])
+
+Checkbox to switch between full width and the narrower layout that leaves room for Live Docs.
+
+- `enabled`: currently ignored. It is still needed as a placeholder to pass `wide`.
+- `wide`: start in full width, as in `WidthOverDocs(true, true)`. Default `false`.
+- `lang`: language of the built-in strings. Defaults to the one set by `set_language!`.
+"""
 function WidthOverDocs(
     enabled::Bool=false, wide::Bool=false, lang::AbstractLanguage=default_language[]
 )  # From PlutoThemes.jl

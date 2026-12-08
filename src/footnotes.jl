@@ -4,6 +4,13 @@ inpired by discussion and code found here
 - https://github.com/JuliaPluto/PlutoUI.jl/issues/44
 =#
 
+"""
+    FootnotesInlineNumbered()
+
+Replace the labels of inline footnote references with numbers, following the order of the
+footnote definitions.
+Make it the output of one cell; it applies to the whole notebook.
+"""
 function FootnotesInlineNumbered()
     html"""
     <script id="footnotes">
@@ -103,6 +110,12 @@ function FootnotesInlineNumbered()
     """
 end
 
+"""
+    FootnotesBottomNumbered()
+
+Replace the labels of footnote definitions with numbers.
+Make it the output of one cell; it applies to the whole notebook.
+"""
 function FootnotesBottomNumbered()
     html"""
     <style> 
@@ -123,6 +136,13 @@ function FootnotesBottomNumbered()
     """
 end
 
+"""
+    FootnotesNumbered()
+
+Number both the inline references and the definitions of footnotes. Combines
+`FootnotesInlineNumbered` and `FootnotesBottomNumbered`.
+Make it the output of one cell; it applies to the whole notebook.
+"""
 function FootnotesNumbered()
     combine() do Child
         @htl("""
@@ -132,6 +152,12 @@ function FootnotesNumbered()
     end
 end
 
+"""
+    FootnotesInlineStyleSuperscript()
+
+Raise inline footnote references to superscripts.
+Make it the output of one cell; it applies to the whole notebook.
+"""
 function FootnotesInlineStyleSuperscript()
     return html"""
     <style> 
@@ -142,6 +168,12 @@ function FootnotesInlineStyleSuperscript()
     """
 end
 
+"""
+    FootnotesInlineStyleSubscript()
+
+Lower inline footnote references to subscripts.
+Make it the output of one cell; it applies to the whole notebook.
+"""
 function FootnotesInlineStyleSubscript()
     return html"""
     <style> 
@@ -152,6 +184,12 @@ function FootnotesInlineStyleSubscript()
     """
 end
 
+"""
+    FootnotesInlineStyleBaseline()
+
+Keep inline footnote references on the baseline, for example to undo a style from a theme.
+Make it the output of one cell; it applies to the whole notebook.
+"""
 function FootnotesInlineStyleBaseline()
     return html"""
     <style> 

@@ -1,9 +1,21 @@
 # From https://github.com/fonsp/Pluto.jl/issues/1237
 
+"""
+    latexify_md(args...; kwargs...)
+
+Like `Latexify.latexify`, but returns an object that renders inside `md"..."`. All `args` and
+keywords are passed to `latexify`.
+"""
 function latexify_md(args...; kwargs...)
     return LaTeX(repr(MIME"text/latex"(), latexify(args...; kwargs...)))
 end
 
+"""
+    wrap_tex(x)
+
+Turn anything with a `text/latex` representation, such as a `LaTeXString`, into an object
+that renders inside `md"..."`.
+"""
 wrap_tex(x) = LaTeX(repr(MIME"text/latex"(), x))
 
 #=
