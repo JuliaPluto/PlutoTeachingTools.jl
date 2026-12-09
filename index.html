@@ -18,6 +18,14 @@
         ol.steps li { counter-increment: step; margin: 1.5rem 0; }
         ol.steps figure { margin: 0; }
         ol.steps figcaption::before { content: "Step " counter(step) ". "; font-weight: bold; }
+        /* Added by the script below when JavaScript runs; without it the whole list stays visible. */
+        .player-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 1rem 0 0; }
+        .player-controls button { font: inherit; padding: 0.3rem 0.9rem; border: 1px solid #555; border-radius: 4px; background: #f2f2f2; color: #111; cursor: pointer; }
+        .player-controls button:disabled { color: #666; border-color: #aaa; cursor: default; }
+        .player-controls button:focus-visible { outline: 3px solid #0f62b4; outline-offset: 2px; }
+        .player-controls [role=status] { margin-left: 0.5rem; }
+        ol.steps.player figcaption { min-height: 4.5em; }
+        .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
         code { font-size: 0.95em; }
     </style>
 </head>
@@ -48,7 +56,7 @@
         </figure>
 
         <h3>Reactive feedback on a student's answer</h3>
-        <p>In the <a href="example.html">example notebook</a> a student edits one function, and the feedback box below it updates as soon as the cell reruns. The instructor writes the checking cell once, using <code>still_missing()</code>, <code>keep_working()</code>, <code>almost(...)</code> and <code>correct()</code>. The two lines under the function are test calls, <code>smallest_number([5,4,2000,30])</code> and <code>smallest_number([5])</code>, so students see what their function returns as they write it. The four steps below show one student working through the exercise <q>Write a function that finds the smallest number in a vector.</q></p>
+        <p>In the <a href="example.html">example notebook</a> a student edits one function, and the feedback box below it updates as soon as the cell reruns. The instructor writes the checking cell once, using <code>still_missing()</code>, <code>keep_working()</code>, <code>almost(...)</code> and <code>correct()</code>. The two lines under the function are test calls, <code>smallest_number([5,4,2000,30])</code> and <code>smallest_number([5])</code>, so students see what their function returns as they write it. The four steps below show one student working through the exercise <q>Write a function that finds the smallest number in a vector.</q> With JavaScript on, the steps play once, three seconds each, and you can pause, step through or reset them.</p>
         <ol class="steps">
             <li><figure>
                 <img src="images/walkthrough-1.png" width="700" height="321"
@@ -88,5 +96,68 @@
             <li><a href="api/reference/#Accessibility-patches">Accessibility patches</a> that improve Pluto's own output, with the <a href="api/accessibility/">accessibility page</a> describing them.</li>
         </ul>
     </main>
+
+    <script>
+    // Turns the list of steps into a player: nothing plays until Play is pressed, it plays once, and it can be paused, stepped or reset.
+    // Without JavaScript the whole list stays visible.
+    (function () {
+        var list = document.querySelector("ol.steps");
+        if (!list) return;
+        var items = Array.prototype.slice.call(list.children);
+        var n = items.length, i = 0, timer = null, DELAY_MS = 3000;
+
+        function button(label, onclick) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.textContent = label;
+            b.addEventListener("click", onclick);
+            return b;
+        }
+        var prev = button("Previous", function () { stop(); show(i - 1); });
+        var play = button("Play", toggle);
+        var next = button("Next", function () { stop(); show(i + 1); });
+        var reset = button("Reset", function () { stop(); show(0); });
+        var status = document.createElement("span");
+        status.setAttribute("role", "status");   // announces the new step to screen readers
+        var bar = document.createElement("div");
+        bar.className = "player-controls";
+        bar.setAttribute("role", "group");
+        bar.setAttribute("aria-label", "Walkthrough controls");
+        [prev, play, next, reset, status].forEach(function (el) { bar.appendChild(el); });
+        list.parentNode.insertBefore(bar, list);
+        list.classList.add("player");
+
+        function show(k) {
+            i = Math.max(0, Math.min(n - 1, k));
+            items.forEach(function (li, j) { li.hidden = j !== i; });
+            var caption = items[i].querySelector("figcaption").textContent;
+            status.textContent = "";
+            var visible = document.createElement("span");
+            visible.textContent = "Step " + (i + 1) + " of " + n;
+            var spoken = document.createElement("span");
+            spoken.className = "sr-only";
+            spoken.textContent = ". " + caption;
+            status.appendChild(visible);
+            status.appendChild(spoken);
+            prev.disabled = i === 0;
+            next.disabled = i === n - 1;
+        }
+        function stop() {
+            clearInterval(timer);
+            timer = null;
+            play.textContent = "Play";
+        }
+        function toggle() {
+            if (timer) { stop(); return; }
+            if (i >= n - 1) show(0);
+            play.textContent = "Pause";
+            timer = setInterval(function () {
+                show(i + 1);
+                if (i >= n - 1) stop();
+            }, DELAY_MS);
+        }
+        show(0);
+    })();
+    </script>
 </body>
 </html>
