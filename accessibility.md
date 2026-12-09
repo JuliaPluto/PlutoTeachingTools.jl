@@ -16,6 +16,20 @@ editor chrome and notebook UI are out of scope (see [Pluto.jl](https://github.co
 - When choosing a custom `color` for `section_outline`, check it for contrast against both light
   and dark backgrounds after mixing with black/white.
 
+## Fixes that are not released yet
+
+Some fixes belong in Pluto.jl or PlutoUI.jl, and are waiting there for review.
+Add `accessibility_patches()` as the output of a cell to apply them to one notebook now:
+
+| Patch | WCAG criterion | Upstream |
+|---|---|---|
+| `:admonition_contrast` | 1.4.3 Contrast (Minimum) | [Pluto.jl #3610](https://github.com/JuliaPluto/Pluto.jl/pull/3610) (option B) |
+| `:toc_target_size` | 2.5.8 Target Size (Minimum) | [PlutoUI.jl #351](https://github.com/JuliaPluto/PlutoUI.jl/pull/351) |
+
+The patches use the values of the upstream changes, so they do nothing once those are released.
+To add a patch, append an entry to `A11Y_PATCHES` in `src/accessibility_patches.jl`; to retire one, delete it.
+Fixes that need JavaScript changes in a widget, such as announcing slider values, cannot be done this way.
+
 ## Summary of changes
 
 | Function(s) | WCAG criterion | Fix |

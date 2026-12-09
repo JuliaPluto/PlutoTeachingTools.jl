@@ -62,6 +62,13 @@ ChooseDisplayMode
 present_button
 ```
 
+## Accessibility patches
+
+```@docs
+accessibility_patches
+accessibility_patch_names
+```
+
 ## Figures and files
 
 ```@docs
