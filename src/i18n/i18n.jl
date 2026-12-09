@@ -1,4 +1,9 @@
 
+"""
+Supertype of the languages for built-in strings. Functions taking `lang` expect one of these.
+`PlutoTeachingTools.get_language(code)` returns the language for a code such as `"de"`,
+`"es_formal"` or `"zh"`, or `nothing` if the code is unknown.
+"""
 abstract type AbstractLanguage end
 
 # computational_thinking.jl
@@ -220,18 +225,33 @@ function __init__()
     default_language[] = get_language_from_env()
 end
 
+"""
+    set_language!(lang::AbstractLanguage)
+
+Set the default for every `lang` argument, which otherwise follows the `LANG` environment
+variable. Only later calls are affected, and Pluto does not run cells top to bottom, so call
+it in the same cell as `using PlutoTeachingTools`.
+
+```julia
+set_language!(PlutoTeachingTools.get_language("de"))
+```
+"""
 function set_language!(lang::AbstractLanguage)
     return default_language[] = lang
 end
 
 """
-`preferred_text( named_tuple [; language]  )`
-Takes named tuple of language codes and corresponding text.
-Returns text in currently selected language.
-If text for current language is not provided, then returns first value of named tuple.
+    preferred_text(nt::NamedTuple; [warn, lang])
 
-Examples:
-   `preferred_text( (en="Hello", de="Hallo") )`
+Pick your own text in the reader's language. The keys of `nt` are language codes; if none
+matches, the first value is returned, so put the fallback first.
+
+- `warn`: log a warning when falling back. Default `false`.
+- `lang`: language to pick. Defaults to the one set by `set_language!`.
+
+```julia
+preferred_text((en="Hello", de="Hallo"))
+```
 """
 function preferred_text(
     nt::NamedTuple; warn::Bool=false, lang::AbstractLanguage=default_language[]

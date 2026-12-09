@@ -6,7 +6,12 @@ set_aside_has_been_setup(b::Bool=true) = aside_has_been_setup = b
 aside_width = 300
 get_aside_width()::Int64 = aside_width
 """
-Changes width of all aside's
+    set_aside_width(width::Integer)
+
+Return a style sheet setting the width, in pixels, of asides, so it must be the output of a
+cell to have an effect. It applies to the whole page, but each `aside` also carries the
+default 300 pixel style and the style later in the page wins, so put this cell below the
+last `aside`.
 """
 function set_aside_width(width::Integer)
     aside_width = width
@@ -28,10 +33,13 @@ function set_aside_width(width::Integer)
 end
 
 """
-Displays text on right hand side of Pluto notebook.
-Optional `v_offset` allows shifting down (positive) or up (negative).
-Optional integer parameter `width` defaults to 300px.
-Often combined with `tip(md"text")`.
+    aside(x; [v_offset])
+
+Display `x` to the right of the notebook. Often combined with `tip(md"text")`.
+
+- `v_offset`: pixels to shift down (positive) or up (negative). Default `0`.
+
+The default width is 300 pixels; see `set_aside_width`.
 
 Since the `<aside>` is absolutely positioned outside the normal document
 flow (to float it beside the main content for sighted readers), assistive

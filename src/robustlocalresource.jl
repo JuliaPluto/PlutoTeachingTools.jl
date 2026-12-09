@@ -1,8 +1,13 @@
 
 """
-`RobustLocalResource(url, path, [html_attributes]; [cache] )`
-Tries to access file from path.
-If file is not present or empty, then attempts to download file (unless cache is set to false).
+    RobustLocalResource(url, path, html_attributes...; [cache])
+
+Use the local file at `path` when it exists and is not empty, falling back to `url`, so that
+a notebook keeps working whether or not its files were distributed with it.
+
+- `html_attributes`: pairs passed on to the HTML element, such as `:width => 400`.
+- `cache`: if `true` (the default), download a missing file to `path` and use that copy. If
+  `false`, write nothing and use `url` directly.
 """
 function RobustLocalResource(
     url::AbstractString, path::AbstractString, html_attributes::Pair...; cache::Bool=true
