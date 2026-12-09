@@ -8,6 +8,8 @@ Several functions have optional arguments that aren't (yet?) demonstrated in the
 
 See [accessibility.md](accessibility.md) for the WCAG 2.1 AA accessibility fixes applied to this package's output and any compatibility notes for existing notebooks.
 
+The [contrib](contrib) folder holds unsupported extras that the package does not load, such as [uses_function.jl](contrib/uses_function.jl) for checking whether a student's function uses another one; the comments at the top of each file show how to use it.
+
 Others are encouraged to improve and/or contribute new functions that are of value to other educators (in either formal or informal settings).  Pull Requests welcome, but please be patient when we are slow to review/merge PRs.
 
 # Other useful packages for Pluto notebook tutorials
@@ -34,14 +36,3 @@ If you are using PlutoTeachingTools in a course/workshop and your notebooks are 
 - [Pluto](https://github.com/fonsp/Pluto.jl)
 - PlutoThemes.jl (repo move/no longer avaliable?)
 - Some material on this website is based on "Computational Thinking, a live online Julia/Pluto textbook, https://computationalthinking.mit.edu"
-
-## Contributors
-- [fonsp](https://github.com/fonsp): Pluto development, tips, and answering questions.
-- [eford](https://github.com/eford):  Getting the package started
-- [adrhill](https://github.com/adrhill):  Cleanup, Improving software development practices
-- [jonschumacher](https://github.com/jonschumacher):  Internationalization & German
-- [mathutopia](https://github.com/mathutopia): Chinese
-- [kagalenko-m-b](kagalenko-m-b): Russian
-- [blegat](https://github.com/blegat): French
-- [Several more users](https://github.com/JuliaPluto/PlutoTeachingTools.jl/graphs/contributors)
- 
