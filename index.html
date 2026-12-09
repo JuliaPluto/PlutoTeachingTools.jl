@@ -4,6 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>PlutoTeachingTools.jl</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="images/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
     <style>
         :root { color-scheme: light dark; }
         body { font-family: sans-serif; max-width: 52rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.5; }
@@ -34,11 +38,6 @@
     <main>
         <h1>PlutoTeachingTools.jl</h1>
         <p>Functions for Pluto notebooks used for teaching and tutorials.</p>
-        <figure class="hero">
-            <img src="images/hero.png" width="600" height="401"
-                 alt="Four feedback boxes produced by PlutoTeachingTools in a Pluto notebook: a green Question box asking why the stone has a greater force, a blue Hint box giving the identity sine squared plus cosine squared equals one, a red Keep working on it box, and a green Got it box.">
-            <figcaption>A question, a hint, and the feedback a student sees for a wrong and a right answer.</figcaption>
-        </figure>
         <h2>Where to start</h2>
         <ul>
             <li><a href="example.html">Example notebook</a>: most functions in use</li>
@@ -57,7 +56,7 @@
         </figure>
 
         <h3>Reactive feedback on a student's answer</h3>
-        <p>In the <a href="example.html">example notebook</a> a student edits one function, and the feedback box below it updates as soon as the cell reruns. The instructor writes the checking cell once, using <code>still_missing()</code>, <code>keep_working()</code>, <code>almost(...)</code> and <code>correct()</code>. The two lines under the function are test calls, <code>smallest_number([5,4,2000,30])</code> and <code>smallest_number([5])</code>, so students see what their function returns as they write it. The four steps below show one student working through the exercise <q>Write a function that finds the smallest number in a vector.</q> With JavaScript on, the steps play once, three seconds each, and you can pause, step through or reset them.</p>
+        <p>In the <a href="example.html">example notebook</a> a student edits one function, and the feedback box below it updates as soon as the cell reruns. The instructor writes the checking cell once, using <code>still_missing()</code>, <code>keep_working()</code>, <code>almost(...)</code> and <code>correct()</code>. The two lines under the function are test calls, <code>smallest_number([5,4,2000,30])</code> and <code>smallest_number([5])</code>, so students see what their function returns as they write it. The four steps below show one student working through the exercise <q>Write a function that finds the smallest number in a vector.</q></p>
         <ol class="steps">
             <li><figure>
                 <img src="images/walkthrough-1.png" width="700" height="321"
@@ -87,14 +86,15 @@
             <li><a href="api/reference/#Boxes-for-text">Note boxes</a>: <code>hint</code>, <code>tip</code>, <code>warning_box</code>, <code>question_box</code>, <code>answer_box</code>, <code>keyconcept</code>, <code>blockquote</code> and more.</li>
             <li><a href="api/reference/#Feedback-on-student-answers">Feedback boxes</a> for exercises, plus <a href="api/reference/#Checking-types">type checks</a> that tell students when a variable has the wrong type.</li>
             <li><a href="api/reference/#PlutoTeachingTools.Foldable"><code>Foldable</code></a>: collapsible content, for example answers hidden until a student opens them.</li>
-            <li><a href="api/reference/#PlutoTeachingTools.TODO"><code>TODO</code></a> markers and <a href="api/reference/#PlutoTeachingTools.section_outline"><code>section_outline</code></a> for a titled, colored section.</li>
-            <li><a href="api/reference/#Layout">Layout</a>: <code>Columns</code>, <code>TwoColumn</code>, <code>ThreeColumn</code> and <code>aside</code> for margin notes.</li>
-            <li><a href="api/reference/#PlutoTeachingTools.present_button">Presentation mode</a>: <code>present_button</code> and <code>ChooseDisplayMode</code> for teaching from a notebook.</li>
-            <li><a href="api/reference/#Footnotes">Footnotes</a> with numbered, superscript, subscript or baseline styles.</li>
-            <li><a href="api/reference/#Math">Math helpers</a>: <code>latexify_md</code> and <code>@widemath_str</code>.</li>
             <li><a href="api/reference/#Figures-and-files">Figures and files</a>: <code>figure_with_alt</code> for figures with alt text and captions, and <code>RobustLocalResource</code>, which uses a local copy of an image when there is one and falls back to the URL, so a notebook works with or without its files.</li>
+            <li><a href="api/reference/#Layout">Layout</a>: <code>Columns</code>, <code>TwoColumn</code>, <code>ThreeColumn</code> and <code>aside</code> for margin notes.</li>
+            <li><a href="api/reference/#Math">Math helpers</a>: <code>latexify_md</code> and <code>@widemath_str</code>.</li>
+            <li><a href="api/reference/#Footnotes">Footnotes</a> with numbered, superscript, subscript or baseline styles.</li>
+	    <li> <a href="api/reference/#PlutoTeachingTools.section_outline"><code>section_outline</code></a> for a titled, colored section.</li>
+            <li><a href="api/reference/#PlutoTeachingTools.present_button">Presentation mode</a>: <code>ChooseDisplayMode</code> for presenting or using full width when working in a notebook.</li>
             <li><a href="api/reference/#Languages">Languages</a>: prompts and messages in several languages, chosen with <code>set_language!</code>.</li>
             <li><a href="api/reference/#Accessibility-patches">Accessibility patches</a> that improve Pluto's own output, with the <a href="api/accessibility/">accessibility page</a> describing them.</li>
+	    <li><a href="api/reference/#PlutoTeachingTools.TODO"><code>TODO</code></a> markers</li> 
         </ul>
     </main>
 
