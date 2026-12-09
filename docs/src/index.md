@@ -4,7 +4,7 @@
 
 PlutoTeachingTools.jl provides helpers for writing teaching notebooks and tutorials in [Pluto](https://plutojl.org):
 functions for Pluto notebooks used for teaching and for tutorials 
-(e.g., feedback boxes for exercises, layout helpers, footnotes, localized messages, and accessiblility features).
+(e.g., feedback boxes for exercises, layout helpers, footnotes, localized messages, and accessibility features).
 The initial version borrowed functions from modules and homeworks of the MIT course
 [Introduction to Computational Thinking](https://computationalthinking.mit.edu/Spring21/).
 Since then there have been additions from other packages, issues and contributors.
