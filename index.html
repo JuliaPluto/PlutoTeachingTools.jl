@@ -13,6 +13,7 @@
         ul.features li { margin: 0.3rem 0; }
         figure { margin: 1.5rem 0; }
         figure img { display: block; max-width: 100%; height: auto; border: 1px solid #ccc; border-radius: 6px; background: #fff; }
+        figure.hero img { width: 100%; max-width: 600px; }
         figcaption { margin-top: 0.4rem; font-size: 0.95rem; }
         ol.steps { list-style: none; padding: 0; counter-reset: step; }
         ol.steps li { counter-increment: step; margin: 1.5rem 0; }
@@ -33,8 +34,8 @@
     <main>
         <h1>PlutoTeachingTools.jl</h1>
         <p>Functions for Pluto notebooks used for teaching and tutorials.</p>
-        <figure>
-            <img src="images/hero.png" width="760" height="508"
+        <figure class="hero">
+            <img src="images/hero.png" width="600" height="401"
                  alt="Four feedback boxes produced by PlutoTeachingTools in a Pluto notebook: a green Question box asking why the stone has a greater force, a blue Hint box giving the identity sine squared plus cosine squared equals one, a red Keep working on it box, and a green Got it box.">
             <figcaption>A question, a hint, and the feedback a student sees for a wrong and a right answer.</figcaption>
         </figure>
