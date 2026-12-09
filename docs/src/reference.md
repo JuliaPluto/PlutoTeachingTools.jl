@@ -25,26 +25,6 @@ unsupported extras that the package does not load, such as
 for checking whether a student's function uses another one. The comments at the top of each file
 show how to use it.
 
-## Other useful packages for Pluto notebook tutorials
-
-These packages provide features that complement this one. If you often include other packages,
-please consider adding them to this list.
-
-- [PlutoUI](https://github.com/fonsp/PlutoUI.jl): widgets
-- [ShortCodes.jl](https://github.com/hellemo/ShortCodes.jl): embed DOIs, YouTube, Tweets, etc.
-- [PlutoLinks.jl](https://github.com/JuliaPluto/PlutoLinks.jl): include code from separate files
-- [MarkdownLiteral.jl](https://github.com/JuliaPluto/MarkdownLiteral.jl): more powerful markdown
-  (interpolation, html, string attributes, ...)
-- [LaTeXStrings.jl](https://github.com/JuliaStrings/LaTeXStrings.jl): easily include LaTeX
-
-## Acknowledgements
-
-- [Pluto](https://github.com/fonsp/Pluto.jl)
-- PlutoThemes.jl (repo moved or no longer available?)
-- Some material on this website is based on
-  "Computational Thinking, a live online Julia/Pluto textbook,
-  [https://computationalthinking.mit.edu](https://computationalthinking.mit.edu)"
-
 ## Boxes for text
 
 ```@docs
