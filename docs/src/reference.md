@@ -4,15 +4,6 @@
 CurrentModule = PlutoTeachingTools
 ```
 
-## Purpose
-
-PlutoTeachingTools.jl provides functions for Pluto notebooks used for teaching and for tutorials.
-The initial version borrowed functions from modules and homeworks of the MIT course
-[Introduction to Computational Thinking](https://computationalthinking.mit.edu/Spring21/).
-Since then there have been additions from other packages, issues and contributors.
-Pull requests that add functions of value to other educators are welcome, but please be patient
-when we are slow to review them.
-
 The [example notebook](https://juliapluto.github.io/PlutoTeachingTools.jl/example.html) shows
 most functions in use. Several functions have optional arguments that it does not demonstrate;
 they are documented below.
@@ -66,6 +57,13 @@ code_for_check_type_funcs
 display_msg_if_fail
 ```
 
+## Figures and files
+
+```@docs
+figure_with_alt
+RobustLocalResource
+```
+
 ## Layout
 
 ```@docs
@@ -81,20 +79,6 @@ nbsp
 WidthOverDocs
 ChooseDisplayMode
 present_button
-```
-
-## Accessibility patches
-
-```@docs
-accessibility_patches
-accessibility_patch_names
-```
-
-## Figures and files
-
-```@docs
-figure_with_alt
-RobustLocalResource
 ```
 
 ## Math
@@ -123,3 +107,11 @@ AbstractLanguage
 set_language!
 preferred_text
 ```
+
+## Accessibility patches
+
+```@docs
+accessibility_patches
+accessibility_patch_names
+```
+
