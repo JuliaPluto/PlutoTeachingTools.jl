@@ -30,6 +30,12 @@ Displays (any number of) columns nicely in Pluto.
 * `widths` should sum to 100
 * `gap` in percent
 
+On viewports narrower than 600px (for example a phone, or a desktop window at 400% zoom) the
+columns stack into one, so that no column becomes unreadably narrow (WCAG 1.4.10, Reflow).
+The `gap` then does not apply: a fixed `1rem` space separates the stacked columns, even for
+`gap = 0`. The breakpoint follows the viewport, not the width of the container the columns are in.
+The result is a `PlutoUI.ExperimentalLayout` `Div` that wraps a `<style>` block and the row.
+
 ### Examples
 ```julia
 # three columns
@@ -89,32 +95,31 @@ function Columns(cols...; widths=nothing, gap=2)
     return Div([css, row])
 end
 
-
 """
     TwoColumn(a, b; [widths, gap])
 
-Two side-by-side columns. The keywords are those of `Columns`.
+Two side-by-side columns, stacked on narrow viewports. The keywords are those of `Columns`, which see.
 """
 TwoColumn(a, b; kwargs...) = Columns(a, b; kwargs...)
 
 """
     ThreeColumn(a, b, c; [widths, gap])
 
-Three side-by-side columns. The keywords are those of `Columns`.
+Three side-by-side columns, stacked on narrow viewports. The keywords are those of `Columns`, which see.
 """
 ThreeColumn(a, b, c; kwargs...) = Columns(a, b, c; kwargs...)
 
 """
     TwoColumnWideLeft(a, b; [widths, gap])
 
-Two columns with the left one about twice as wide (`widths=[66, 34]`). The keywords are those of `Columns`.
+Two columns with the left one about twice as wide (`widths=[66, 34]`). The keywords are those of `Columns`, which see.
 """
 TwoColumnWideLeft(a, b; kwargs...) = Columns(a, b; widths=[66, 34], kwargs...)
 
 """
     TwoColumnWideRight(a, b; [widths, gap])
 
-Two columns with the right one about twice as wide (`widths=[34, 66]`). The keywords are those of `Columns`.
+Two columns with the right one about twice as wide (`widths=[34, 66]`). The keywords are those of `Columns`, which see.
 """
 TwoColumnWideRight(a, b; kwargs...) = Columns(a, b; widths=[34, 66], kwargs...)
 
