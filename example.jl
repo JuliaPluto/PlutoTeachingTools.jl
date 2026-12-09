@@ -54,6 +54,7 @@ md"# [PlutoTeachingTools.jl](https://github.com/JuliaPluto/PlutoTeachingTools.jl
 # ╔═╡ 9b272420-8ab0-4b8e-9c4f-bf81a56227db
 md"""
 This notebook demonstrates how to use the functions from the [PlutoTeachingTools.jl](https://github.com/JuliaPluto/PlutoTeachingTools.jl) package, as well as some common patterns for creating lab tutorials.
+The [API reference](https://juliapluto.github.io/PlutoTeachingTools.jl/api/reference/) documents every function and its optional arguments, including several not demonstrated here.
 """
 
 # ╔═╡ f0704e56-7e97-4c92-bbdd-76d7a873e6d8
@@ -179,7 +180,7 @@ md"""
 # ╔═╡ a02f3663-af9b-470f-922c-2ca6c188cd37
 md"""
 !!! warning "Return type note"
-	`correct`, `keep_working`, `still_missing`, `still_nothing`, and `wrong_type` now return an HTML object (for the new screen-reader announcement) instead of a `Markdown.MD` object. Displaying them in Pluto works exactly as before; only code that inspects the returned type or splices these into a larger `Markdown.MD(...)` document is affected. See `accessibility.md`.
+	`correct`, `keep_working`, `still_missing`, `still_nothing`, and `wrong_type` now return an HTML object (for the new screen-reader announcement) instead of a `Markdown.MD` object. Displaying them in Pluto works exactly as before; only code that inspects the returned type or splices these into a larger `Markdown.MD(...)` document is affected. See the [accessibility page](https://juliapluto.github.io/PlutoTeachingTools.jl/api/accessibility/).
 """
 
 # ╔═╡ b48468f0-eeaa-4e1a-ad0b-3cfe42b6ab15
@@ -316,7 +317,7 @@ section_outline("Solution:", "Use a fancy section outline", header_level=3, colo
 # ╔═╡ bd305196-9a79-476e-b44c-6742ac9ec1cf
 md"""
 !!! warning "Choose colors with contrast in mind"
-	`color` is mixed with black/white to derive the text color, so a very light or very dark `color` can produce low-contrast text in one theme. See the `section_outline` docstring and `accessibility.md`.
+	`color` is mixed with black/white to derive the text color, so a very light or very dark `color` can produce low-contrast text in one theme. See the `section_outline` docstring and the [accessibility page](https://juliapluto.github.io/PlutoTeachingTools.jl/api/accessibility/).
 """
 
 # ╔═╡ cccaff2f-3fa0-45f2-9fa6-cf8a21ade844
@@ -587,7 +588,7 @@ PlutoTeachingTools.jl has been updated to meet WCAG 2.1 AA accessibility require
 - `blockquote`/`section_outline` colors adapt to light/dark themes, and
 - checkboxes show a visible keyboard-focus outline. 
 
-See accessibility.md in the repository for full details, including one return-type change.  If you notice accessibility issues, please submit an issue and/or pull request, so we can make PlutoTeachingTools.jl even better.
+See the [accessibility page](https://juliapluto.github.io/PlutoTeachingTools.jl/api/accessibility/) for full details, including one return-type change.  If you notice accessibility issues, please submit an issue and/or pull request, so we can make PlutoTeachingTools.jl even better.
 """
 
 # ╔═╡ 7d2c1f0a-3b8e-4c57-9a61-2f4d8e0b5c13

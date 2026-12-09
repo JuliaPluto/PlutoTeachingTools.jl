@@ -7,7 +7,7 @@ See the **[example notebook](https://juliapluto.github.io/PlutoTeachingTools.jl/
 See the **[API documentation](https://juliapluto.github.io/PlutoTeachingTools.jl/api/)** for every function and its optional arguments.
 Several functions have optional arguments that aren't (yet?) demonstrated in the example notebook.
 
-See [accessibility.md](accessibility.md) for the WCAG 2.1 AA accessibility fixes applied to this package's output and any compatibility notes for existing notebooks.
+See the **[accessibility page](https://juliapluto.github.io/PlutoTeachingTools.jl/api/accessibility/)** for the WCAG 2.1 AA accessibility fixes applied to this package's output and any compatibility notes for existing notebooks.
 
 The [contrib](contrib) folder holds unsupported extras that the package does not load, such as [uses_function.jl](contrib/uses_function.jl) for checking whether a student's function uses another one; the comments at the top of each file show how to use it.
 
@@ -23,15 +23,10 @@ There are several existing package that also provide specific useful features.  
 
 If you find yourself often including other packages, please consider adding them to the list above.
  
-# Courses/Sites using PlutoTeachingTools 
-- [Astroinformatics Summer School](https://github.com/Astroinformatics/SummerSchool2022)
-- [Introduction to Computational Thinking](https://computationalthinking.mit.edu/Fall24/)
-- [Data Science Applications for Exoplanets](https://github.com/PsuAstro497/Fall2022)
-- [High-Performance Computing for Astropysics](https://psuastro528.github.io/Fall2023/)
-- [Julia programming for Machine Learning](https://github.com/adrhill/julia-ml-course)
-- [Máquinas Elétricas II](https://ricardo-luis.github.io/isel-me2/Fall23/)
+# Courses/Sites using PlutoTeachingTools
+See the **[list of courses, workshops and projects](https://juliapluto.github.io/PlutoTeachingTools.jl/api/courses/)** with public notebooks that use PlutoTeachingTools.
 
-If you are using PlutoTeachingTools in a course/workshop and your notebooks are public (i.e., useful for others drawing inspiration), please consider adding them to the list above.
+If you are using PlutoTeachingTools in a course/workshop and your notebooks are public (i.e., useful for others drawing inspiration), please consider adding them to [docs/src/courses.md](docs/src/courses.md).
 
 # Acknowledgements
 - [Pluto](https://github.com/fonsp/Pluto.jl)

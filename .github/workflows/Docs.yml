@@ -8,6 +8,7 @@ on:
         paths:
             - 'src/**'
             - 'docs/**'
+            - 'accessibility.md'
             - 'Project.toml'
             - '.github/workflows/Docs.yml'
 

@@ -4,6 +4,27 @@
 CurrentModule = PlutoTeachingTools
 ```
 
+## Purpose
+
+PlutoTeachingTools.jl provides functions for Pluto notebooks used for teaching and for tutorials.
+The initial version borrowed functions from modules and homeworks of the MIT course
+[Introduction to Computational Thinking](https://computationalthinking.mit.edu/Spring21/).
+Since then there have been additions from other packages, issues and contributors.
+Pull requests that add functions of value to other educators are welcome, but please be patient
+when we are slow to review them.
+
+The [example notebook](https://juliapluto.github.io/PlutoTeachingTools.jl/example.html) shows
+most functions in use. Several functions have optional arguments that it does not demonstrate;
+they are documented below.
+
+## The contrib folder
+
+The [contrib](https://github.com/JuliaPluto/PlutoTeachingTools.jl/tree/main/contrib) folder holds
+unsupported extras that the package does not load, such as
+[uses_function.jl](https://github.com/JuliaPluto/PlutoTeachingTools.jl/blob/main/contrib/uses_function.jl)
+for checking whether a student's function uses another one. The comments at the top of each file
+show how to use it.
+
 ## Boxes for text
 
 ```@docs
