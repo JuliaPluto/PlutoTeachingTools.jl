@@ -13,6 +13,10 @@ using Markdown
         include("computational_thinking.jl")
     end
 
+    @testset "Accessibility patches" begin
+        include("accessibility_patches.jl")
+    end
+
     @testset "Present" begin
         include("present.jl")
     end

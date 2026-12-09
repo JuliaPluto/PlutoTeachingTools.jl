@@ -43,6 +43,9 @@ export @widemath_str
 include("aside.jl")
 export aside, set_aside_width
 
+include("accessibility_patches.jl")
+export accessibility_patches, accessibility_patch_names
+
 include("accessible_figure.jl")
 export figure_with_alt
 
