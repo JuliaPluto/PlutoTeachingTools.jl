@@ -6,14 +6,27 @@
     <title>PlutoTeachingTools.jl</title>
     <style>
         :root { color-scheme: light dark; }
-        body { font-family: sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.5; }
+        body { font-family: sans-serif; max-width: 52rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.5; }
         li { margin: 0.4rem 0; }
+        figure { margin: 1.5rem 0; }
+        figure img { display: block; max-width: 100%; height: auto; border: 1px solid #ccc; border-radius: 6px; background: #fff; }
+        figcaption { margin-top: 0.4rem; font-size: 0.95rem; }
+        ol.steps { list-style: none; padding: 0; counter-reset: step; }
+        ol.steps li { counter-increment: step; margin: 1.5rem 0; }
+        ol.steps figure { margin: 0; }
+        ol.steps figcaption::before { content: "Step " counter(step) ". "; font-weight: bold; }
+        code { font-size: 0.95em; }
     </style>
 </head>
 <body>
     <main>
         <h1>PlutoTeachingTools.jl</h1>
         <p>Functions for Pluto notebooks used for teaching and tutorials.</p>
+        <figure>
+            <img src="images/hero.png" width="760" height="508"
+                 alt="Four feedback boxes produced by PlutoTeachingTools in a Pluto notebook: a green Question box asking why the stone has a greater force, a blue Hint box giving the identity sine squared plus cosine squared equals one, a red Keep working on it box, and a green Got it box.">
+            <figcaption>A question, a hint, and the feedback a student sees for a wrong and a right answer.</figcaption>
+        </figure>
         <ul>
             <li><a href="example.html">Example notebook</a>: most functions in use</li>
             <li><a href="api/">API reference</a>: every exported function and its optional arguments</li>
@@ -21,6 +34,38 @@
             <li><a href="api/courses/">Courses and sites</a> using PlutoTeachingTools</li>
             <li><a href="https://github.com/JuliaPluto/PlutoTeachingTools.jl">Source code on GitHub</a></li>
         </ul>
+
+        <h2>Each box is one line of code</h2>
+        <figure>
+            <img src="images/code-and-output.png" width="1000" height="373"
+                 alt="Three rows, each pairing a line of notebook code with its rendered result. hint(md&quot;It may be useful to make use of the identity sin theta squared plus cos theta squared equals 1&quot;) renders a blue Hint box. question_box(md&quot;Why does the stone have a greater force?&quot;) renders a green Question box. keep_working() renders a red Keep working on it box.">
+            <figcaption>Code on the left, what students see on the right.</figcaption>
+        </figure>
+
+        <h2>Automatic feedback on a student's answer</h2>
+        <p>In the <a href="example.html">example notebook</a> a student edits one function, and the feedback box below it updates as soon as the cell reruns. The checking cell is written once by the instructor, with <code>still_missing()</code>, <code>keep_working()</code>, <code>almost(...)</code> and <code>correct()</code>. The four steps below show one student working through the exercise <q>Write a function that finds the smallest number in a vector.</q></p>
+        <ol class="steps">
+            <li><figure>
+                <img src="images/walkthrough-1.png" width="700" height="279"
+                     alt="The exercise, the starting function with return missing, and a Missing Response box saying to replace missing with your answer.">
+                <figcaption>The function starts as <code>return missing</code>, and the box says <q>Replace <code>missing</code> with your answer.</q></figcaption>
+            </figure></li>
+            <li><figure>
+                <img src="images/walkthrough-2.png" width="700" height="278"
+                     alt="The function now returns first(xs), and a red Keep working on it box says the answer is not quite right.">
+                <figcaption>The student tries <code>return first(xs)</code> and gets <q>Keep working on it! The answer is not quite right.</q></figcaption>
+            </figure></li>
+            <li><figure>
+                <img src="images/walkthrough-3.png" width="700" height="278"
+                     alt="The function now returns maximum(xs), and an Almost there box says the student got the biggest number, not the smallest.">
+                <figcaption>The student tries <code>return maximum(xs)</code> and gets a targeted message: <q>Almost there! Whoops, you got the biggest number, not the smallest.</q></figcaption>
+            </figure></li>
+            <li><figure>
+                <img src="images/walkthrough-4.png" width="700" height="278"
+                     alt="The function now returns minimum(xs), and a green Got it box congratulates the student.">
+                <figcaption>The student tries <code>return minimum(xs)</code> and gets a green <q>Got it!</q> box with a short congratulation.</figcaption>
+            </figure></li>
+        </ol>
     </main>
 </body>
 </html>
