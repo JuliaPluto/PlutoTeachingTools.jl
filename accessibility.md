@@ -39,6 +39,7 @@ Fixes that need JavaScript changes in a widget, such as announcing slider values
 | `blockquote` | 1.4.3 Contrast (Minimum) | Border and quote-mark color changed from hardcoded `#ccc` to `color-mix(in srgb, currentColor 40%, transparent)`, which tracks the current theme's text color instead of failing contrast in dark mode. |
 | `section_outline` | 1.4.3 Contrast (Minimum) | Documentation only — see [Custom colors in `section_outline`](#custom-colors-in-section_outline) below. |
 | `blockquote` | 1.1.1 Non-text Content | Quote marks moved from CSS `content: open-quote`/`close-quote` (inconsistent screen reader behavior) to real `<span aria-hidden="true">` text. |
+| `Columns`, `TwoColumn`, `ThreeColumn`, `TwoColumnWideLeft`, `TwoColumnWideRight` | 1.4.10 Reflow | Columns now stack into a single column below a 600px viewport width instead of staying in a fixed-percentage row that becomes unreadably narrow. |
 | `ChooseDisplayMode`, `WidthOverDocs` | 2.4.7 Focus Visible | Checkboxes now show a `:focus-visible` outline for keyboard navigation. |
 | `aside` | 1.3.1 Info and Relationships | Added `aria-label="Aside"`, and a docstring note that `aside` content should be supplementary/non-critical (see below). |
 | `figure_with_alt(p, alt)` (new) | [1.1.1 Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content) | Shows a plot or image as `<img alt>` inside `<figure>`, with an optional caption and a longer description, which assistive technology is given even while it is collapsed. Large SVGs are replaced by PNG (or choose with `format`). Interactive HTML, such as `plotly()` figures, stays interactive inside a `<figure aria-label>`. |
@@ -71,6 +72,18 @@ The other admonition functions (`hint`, `tip`, `almost`, `warning_box`, `questio
 `Markdown.MD` (so `isa(x, Markdown.MD)` still holds), but their `.content` is now the HTML-wrapped
 admonition rather than a bare `Markdown.Admonition`, so the same plain-text/`.content`-inspection
 caveat applies to them too.
+
+### `Columns` / `TwoColumn` / `ThreeColumn` / `TwoColumnWideLeft` / `TwoColumnWideRight`
+
+These still return a `PlutoUI.ExperimentalLayout` `Div`, now a wrapper holding a `<style>` block
+and the row of columns, so composing them with other `ExperimentalLayout` combinators works as
+before. Below 600px they stack into one column, with a fixed `1rem` `row-gap` replacing the percentage gap (so `gap=0` still gets a gap when stacked).
+Visual layout at normal widths is unchanged. Code that reads the result's own `attributes` or
+`children` sees the wrapper rather than the row.
+
+The breakpoint is the viewport width, not the width of the container. `aside(Columns(...))` works,
+and stacks on a narrow viewport. In a wide window, where Pluto places the aside in the page margin,
+its columns stay side by side and are narrow (about 150px each for `TwoColumn`).
 
 ### Custom colors in `section_outline`
 

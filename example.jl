@@ -424,6 +424,11 @@ Columns(md"Left col", md"Right col"; widths=[33, 66])
 # ╔═╡ f43beea9-7a7e-4ee6-8ae6-350640c426aa
 TwoColumnWideRight(md"Left col", md"Right col")
 
+# ╔═╡ 40788b46-f3bb-11f1-a738-a3ab579af5f7
+md"""
+*Note: in versions after 0.5.2, columns stack into a single column on viewports narrower than 600px, such as phones or windows zoomed to 400%. The breakpoint follows the viewport, not the width of the container the columns are in.*
+"""
+
 # ╔═╡ 44d651d3-ce42-4061-b193-da7c31efed8e
 TwoColumnWideLeft(
     warning_box(md"Discussion of figure on right."), pluto_logo )
@@ -1238,6 +1243,7 @@ uuid = "23338594-aafe-5451-b93e-139f81909106"
 # ╟─c22f7f6a-171d-4379-86c9-1781875cf0a4
 # ╠═0e1e62a6-3b78-4415-89fe-fa17279fddbf
 # ╠═f43beea9-7a7e-4ee6-8ae6-350640c426aa
+# ╠═40788b46-f3bb-11f1-a738-a3ab579af5f7
 # ╠═44d651d3-ce42-4061-b193-da7c31efed8e
 # ╟─7859ad2b-7e87-442c-8684-f731f2512a42
 # ╟─b1f41633-82fd-4e67-9d57-f66623036417

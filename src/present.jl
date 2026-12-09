@@ -30,6 +30,12 @@ Displays (any number of) columns nicely in Pluto.
 * `widths` should sum to 100
 * `gap` in percent
 
+On viewports narrower than 600px (for example a phone, or a desktop window at 400% zoom) the
+columns stack into one, so that no column becomes unreadably narrow (WCAG 1.4.10, Reflow).
+The `gap` then does not apply: a fixed `1rem` space separates the stacked columns, even for
+`gap = 0`. The breakpoint follows the viewport, not the width of the container the columns are in.
+The result is a `PlutoUI.ExperimentalLayout` `Div` that wraps a `<style>` block and the row.
+
 ### Examples
 ```julia
 # three columns
@@ -57,40 +63,63 @@ function Columns(cols...; widths=nothing, gap=2)
     end
 
     columns = [Div([cols[i]]; style=Dict("flex" => "0 1 $(widths[i])%")) for i in 1:ncols]
-    the_gap = Div([]; style=Dict("flex" => "0 0 $gap%"))
+    the_gap = Div([]; style=Dict("flex" => "0 0 $gap%"), class="ptt-columns-gap")
 
     # insert gaps between columns
     # i.e. [a, b, c] ==> [a, gap, b, gap, c]
     children = vec([reshape(columns, 1, :); fill(the_gap, 1, ncols)])[1:(end - 1)]
 
-    return Div(children; style=Dict("display" => "flex", "flex-direction" => "row"))
+    row = Div(
+        children;
+        style=Dict("display" => "flex", "flex-direction" => "row"),
+        class="ptt-columns",
+    )
+
+    # WCAG 1.4.10 (Reflow): fixed-percentage-width columns become unreadably narrow once
+    # the viewport shrinks to the 320px minimum reflow width (e.g. 400% zoom), so stack
+    # them below a 600px breakpoint. The rule must live in a <style> block because inline
+    # styles cannot contain `@media`. The block is the same for every call, so repeated
+    # Columns on one page are harmless and the output is deterministic. The percentage
+    # gap does not work in a column direction, so it is replaced by `row-gap`.
+    # Returned as a Div wrapping the style and the row, so the result is still a Div for
+    # code that composes or dispatches on it.
+    css = @htl("""
+    <style>
+    @media (max-width: 600px) {
+        .ptt-columns { flex-direction: column !important; row-gap: 1rem; }
+        .ptt-columns > * { flex: 0 0 auto !important; }
+        .ptt-columns > .ptt-columns-gap { display: none !important; }
+    }
+    </style>
+    """)
+    return Div([css, row])
 end
 
 """
     TwoColumn(a, b; [widths, gap])
 
-Two side-by-side columns. The keywords are those of `Columns`.
+Two side-by-side columns, stacked on narrow viewports. The keywords are those of `Columns`, which see.
 """
 TwoColumn(a, b; kwargs...) = Columns(a, b; kwargs...)
 
 """
     ThreeColumn(a, b, c; [widths, gap])
 
-Three side-by-side columns. The keywords are those of `Columns`.
+Three side-by-side columns, stacked on narrow viewports. The keywords are those of `Columns`, which see.
 """
 ThreeColumn(a, b, c; kwargs...) = Columns(a, b, c; kwargs...)
 
 """
     TwoColumnWideLeft(a, b; [widths, gap])
 
-Two columns with the left one about twice as wide (`widths=[66, 34]`). The keywords are those of `Columns`.
+Two columns with the left one about twice as wide (`widths=[66, 34]`). The keywords are those of `Columns`, which see.
 """
 TwoColumnWideLeft(a, b; kwargs...) = Columns(a, b; widths=[66, 34], kwargs...)
 
 """
     TwoColumnWideRight(a, b; [widths, gap])
 
-Two columns with the right one about twice as wide (`widths=[34, 66]`). The keywords are those of `Columns`.
+Two columns with the right one about twice as wide (`widths=[34, 66]`). The keywords are those of `Columns`, which see.
 """
 TwoColumnWideRight(a, b; kwargs...) = Columns(a, b; widths=[34, 66], kwargs...)
 
