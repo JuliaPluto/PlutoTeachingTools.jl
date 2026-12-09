@@ -27,7 +27,9 @@ for (const [k, id] of Object.entries(C)) { await shot(id, 'pluto-output', `out_$
 
 // walkthrough frames
 const ex = { intro:'6c3e8592-d76e-4c15-87d5-6e4aa6e7e8bc', fn:'ff6acd6d-d884-4d07-878a-ee20072a0826', t1:'cc068178-9bc1-4ce4-9bd3-c03900d7ff8f', t2:'4c67f56a-f9ff-4eba-9083-0c70d10ce09b', chk:'480dd2a0-8b37-42fa-855e-cd00fe50e1bb' };
-await p.addStyleTag({ content: [ex.t1, ex.t2, ex.chk].map(id => `pluto-cell[id="${id}"] > pluto-input{display:none !important}`).join('\n') });
+// Pluto draws a cell's output above its code; put the code first so each result sits under the call that made it.
+await p.addStyleTag({ content: [ex.chk].map(id => `pluto-cell[id="${id}"] > pluto-input{display:none !important}`).join('\n')
+  + '\n' + [ex.fn, ex.t1, ex.t2].map(id => `pluto-cell[id="${id}"]{display:flex !important; flex-direction:column-reverse}`).join('\n') });
 const frame = async (name) => {
   await p.mouse.move(0, 0);
   const first = p.locator(`pluto-cell[id="${ex.intro}"]`); await first.scrollIntoViewIfNeeded();
