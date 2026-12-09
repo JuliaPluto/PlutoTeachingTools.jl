@@ -1,5 +1,10 @@
 # PlutoTeachingTools
 
+[![Documentation: API reference](https://img.shields.io/badge/docs-API%20reference-0f62b4.svg)](https://juliapluto.github.io/PlutoTeachingTools.jl/api/)
+[![Julia tests](https://github.com/JuliaPluto/PlutoTeachingTools.jl/actions/workflows/Test.yml/badge.svg?branch=main)](https://github.com/JuliaPluto/PlutoTeachingTools.jl/actions/workflows/Test.yml)
+[![Latest release](https://img.shields.io/github/v/release/JuliaPluto/PlutoTeachingTools.jl)](https://github.com/JuliaPluto/PlutoTeachingTools.jl/releases)
+[![License: MIT](https://img.shields.io/github/license/JuliaPluto/PlutoTeachingTools.jl)](LICENSE)
+
 PlutoTeachingTools provides functions for [Pluto](https://github.com/fonsp/Pluto.jl) notebooks used for teaching and for tutorials. 
 They cover common needs of educators: learning objectives, hints, collapsible answers, question boxes, automatic feedback on student answers, TODO markers, footnotes, and two-column layouts.  
 The output is designed to be accessible, and several functions have optional arguments that the example notebook doesn't demonstrate.
