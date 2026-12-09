@@ -54,6 +54,7 @@ md"# [PlutoTeachingTools.jl](https://github.com/JuliaPluto/PlutoTeachingTools.jl
 # ╔═╡ 9b272420-8ab0-4b8e-9c4f-bf81a56227db
 md"""
 This notebook demonstrates how to use the functions from the [PlutoTeachingTools.jl](https://github.com/JuliaPluto/PlutoTeachingTools.jl) package, as well as some common patterns for creating lab tutorials.
+The [API reference](https://juliapluto.github.io/PlutoTeachingTools.jl/api/reference/) documents every function and its optional arguments, including several not demonstrated here.
 """
 
 # ╔═╡ f0704e56-7e97-4c92-bbdd-76d7a873e6d8
