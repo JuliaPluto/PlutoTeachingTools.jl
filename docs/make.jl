@@ -21,6 +21,7 @@ makedocs(;
         prettyurls=get(ENV, "CI", nothing) == "true",
         canonical=SITE_URL,
         edit_link="main",
+        assets=["assets/favicon.ico"],  # the site icon; regenerate with media/render_favicons.mjs
     ),
     pages=[
         "Home" => "index.md",
