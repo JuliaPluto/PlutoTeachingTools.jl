@@ -7,6 +7,9 @@
 using Documenter
 using PlutoTeachingTools
 
+# accessibility.md stays at the repository root, where GitHub shows it; Documenter needs a copy under docs/src.
+cp(joinpath(@__DIR__, "..", "accessibility.md"), joinpath(@__DIR__, "src", "accessibility.md"); force=true)
+
 const SITE_URL = "https://juliapluto.github.io/PlutoTeachingTools.jl/api/"
 
 makedocs(;
@@ -19,6 +22,11 @@ makedocs(;
         canonical=SITE_URL,
         edit_link="main",
     ),
-    pages=["Home" => "index.md", "API reference" => "reference.md"],
+    pages=[
+        "Home" => "index.md",
+        "API reference" => "reference.md",
+        "Accessibility" => "accessibility.md",
+        "Courses and sites" => "courses.md",
+    ],
     checkdocs=:exports, # fail if an exported name is missing from the manual
 )
