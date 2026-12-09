@@ -4,6 +4,7 @@ This package provides several functions that are useful in Pluto notebooks used 
 Math from computation, math with computation (Spring 2021)](https://computationalthinking.mit.edu/Spring21/). Since then, there have been several additions from various other packages, issues, and contributors.  
 
 See the **[example notebook](https://juliapluto.github.io/PlutoTeachingTools.jl/example.html)** for functions provided.
+See the **[API documentation](https://juliapluto.github.io/PlutoTeachingTools.jl/api/)** for every function and its optional arguments.
 Several functions have optional arguments that aren't (yet?) demonstrated in the example notebook.
 
 See [accessibility.md](accessibility.md) for the WCAG 2.1 AA accessibility fixes applied to this package's output and any compatibility notes for existing notebooks.

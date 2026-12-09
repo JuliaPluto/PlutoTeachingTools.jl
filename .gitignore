@@ -1,3 +1,5 @@
 /Manifest.toml
 /test/Manifest.toml
 data
+/docs/Manifest.toml
+/docs/build/
