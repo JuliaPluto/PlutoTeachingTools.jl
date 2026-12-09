@@ -606,6 +606,16 @@ figure_with_alt(
 	width=200,
 )
 
+# ╔═╡ c01cb0be-f3bd-11f1-8a71-9ddf8ecbfa99
+md"""
+## Fixes not yet released in Pluto and PlutoUI
+
+Some accessibility fixes belong in Pluto.jl and PlutoUI.jl, and are still waiting there for review.  `accessibility_patches()` applies them to this notebook now, in the editor and in exported HTML: darker admonition title bars, so their text reaches WCAG AA contrast, and taller table-of-contents links.  Put the call in a cell by itself.  It uses the values of the upstream changes, so it does nothing once those are released.  Use `only` or `except` with names from `accessibility_patch_names()` to choose a subset.
+"""
+
+# ╔═╡ c3cef12a-f3bd-11f1-9c27-c553edfffc6e
+accessibility_patches()
+
 # ╔═╡ 00000000-0000-0000-0000-000000000001
 PLUTO_PROJECT_TOML_CONTENTS = """
 [deps]
@@ -620,7 +630,7 @@ ShortCodes = "f62ebe17-55c5-4640-972f-b59c0dd11ccf"
 LaTeXStrings = "~1.4.1"
 MarkdownLiteral = "~0.1.5"
 PlutoLinks = "~0.1.8"
-PlutoTeachingTools = "~0.5.2"
+PlutoTeachingTools = "~0.5.3"
 PlutoUI = "~0.7.83"
 ShortCodes = "~0.4.3"
 """
@@ -631,7 +641,7 @@ PLUTO_MANIFEST_TOML_CONTENTS = """
 
 julia_version = "1.13.4"
 manifest_format = "2.1"
-project_hash = "75737b67775f565e25ed1f24b929b2de37b8084f"
+project_hash = "05369e47707e9189691b2ab11e3b4a7a6b63a292"
 
 [[deps.AbstractPlutoDingetjes]]
 git-tree-sha1 = "e71ee7b4aa06b045259a7d6101e1cb45ad140bce"
@@ -958,10 +968,10 @@ version = "0.1.8"
 
 [[deps.PlutoTeachingTools]]
 deps = ["Base64", "Downloads", "HypertextLiteral", "Latexify", "Markdown", "PlutoUI"]
-git-tree-sha1 = "4fc119e7838786efd3b512fcb8bc536beb5dc637"
+git-tree-sha1 = "bd3271c146f612417ec21bcb35fa17a59daa76d7"
 registries = "General"
 uuid = "661c6b06-c737-4d37-b85c-46df65de6f69"
-version = "0.5.2"
+version = "0.5.3"
 
 [[deps.PlutoUI]]
 deps = ["AbstractPlutoDingetjes", "Base64", "ColorTypes", "Dates", "Downloads", "FixedPointNumbers", "Hyperscript", "HypertextLiteral", "IOCapture", "InteractiveUtils", "Logging", "MIMEs", "Markdown", "Random", "Reexport", "URIs", "UUIDs"]
@@ -1270,5 +1280,7 @@ uuid = "23338594-aafe-5451-b93e-139f81909106"
 # ╟─ec6b46eb-8051-4ff8-a374-8baa51717f88
 # ╟─7d2c1f0a-3b8e-4c57-9a61-2f4d8e0b5c13
 # ╠═a94e6b52-0c1d-4f73-8e2a-5b7d9c3f1e08
+# ╠═c01cb0be-f3bd-11f1-8a71-9ddf8ecbfa99
+# ╠═c3cef12a-f3bd-11f1-9c27-c553edfffc6e
 # ╟─00000000-0000-0000-0000-000000000001
 # ╟─00000000-0000-0000-0000-000000000002
