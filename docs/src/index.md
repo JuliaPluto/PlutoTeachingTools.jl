@@ -13,7 +13,7 @@ using PlutoTeachingTools
 - The [example notebook](https://juliapluto.github.io/PlutoTeachingTools.jl/example.html)
   shows most functions in use.
 - The [API reference](reference.md) documents every exported function and its optional arguments.
-- The [accessibility page](accessibility.md) lists the accessibility (WCAG 2.1 AA) fixes applied to the package's output.
+- The [accessibility page](https://juliapluto.github.io/PlutoTeachingTools.jl/api/accessibility/) lists the accessibility (WCAG 2.1 AA) fixes applied to the package's output.
 - [Courses and sites](courses.md) lists public notebooks that use the package.
 
 ## Conventions
