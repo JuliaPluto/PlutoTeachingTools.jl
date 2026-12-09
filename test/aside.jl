@@ -16,3 +16,12 @@
     @test occursin("<aside", html_str)
     @test occursin("aria-label", html_str)
 end
+
+@testset "set_aside_width overrides the default width" begin
+    html_of(x) = repr(MIME"text/html"(), x)
+    custom = html_of(set_aside_width(400))
+    # Every aside carries the default width, and Pluto may place or rerun those cells
+    # anywhere, so the custom rule must win by specificity rather than by page order.
+    @test occursin(r"body aside\.plutoui-aside-wrapper > div \{\s*width: 400px", custom)
+    @test !occursin("body aside", html_of(aside("x")))
+end

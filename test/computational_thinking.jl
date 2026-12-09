@@ -120,10 +120,22 @@ end
         @test result.passed == false
         result = check_type_isa(:x, "not an int", Int, ru) # exercises the Admonition-building branch
         @test has_lang(html_of(result.msg), "ru")
-        # Use a Vector{Type} `t` here: the scalar-`t` branch of check_type_eq has a
-        # pre-existing unrelated bug (references an undefined `type` variable) that
-        # is out of scope for this WCAG fix.
         result = check_type_eq(:x, 1.0, [Int], ru)
         @test has_lang(html_of(result.msg), "ru")
+        # A single expected type, rather than a vector, has its own message branch.
+        result = check_type_eq(:x, 1.0, Int, ru)
+        @test result.passed == false
+        @test has_lang(html_of(result.msg), "ru")
+        @test occursin(string(Int), html_of(result.msg))
+
+        # A vector of expected types is listed once each, whatever its length.
+        en = PlutoTeachingTools.get_language("en")
+        plain(x) = join(split(replace(html_of(x), r"<[^>]*>" => " ")), " ")
+        for check in (check_type_eq, check_type_isa)
+            listed(t) = plain(check(:x, 'c', t, en).msg)
+            @test endswith(listed([Int]), "one of $Int.")
+            @test endswith(listed([Int, String]), "one of $Int or String.")
+            @test endswith(listed([Int, String, Bool]), "one of $Int, String or Bool.")
+        end
     end
 end

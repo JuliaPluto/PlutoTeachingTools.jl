@@ -1,0 +1,27 @@
+name: Build documentation
+
+# Checks that the API documentation builds. It is published by ExportPluto.yaml
+# when main changes, because that workflow rewrites gh-pages.
+on:
+    workflow_dispatch:
+    pull_request:
+        paths:
+            - 'src/**'
+            - 'docs/**'
+            - 'Project.toml'
+            - '.github/workflows/Docs.yml'
+
+jobs:
+    docs:
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        steps:
+            - uses: actions/checkout@v7
+            - uses: julia-actions/setup-julia@v3
+              with:
+                  version: '1'
+            - uses: julia-actions/cache@v3
+            - name: Build documentation
+              run: |
+                  julia --project=docs -e 'using Pkg; Pkg.instantiate()'
+                  julia --project=docs docs/make.jl
