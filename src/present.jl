@@ -57,38 +57,38 @@ function Columns(cols...; widths=nothing, gap=2)
     end
 
     columns = [Div([cols[i]]; style=Dict("flex" => "0 1 $(widths[i])%")) for i in 1:ncols]
-    the_gap = Div([]; style=Dict("flex" => "0 0 $gap%"))
+    the_gap = Div([]; style=Dict("flex" => "0 0 $gap%"), class="ptt-columns-gap")
 
     # insert gaps between columns
     # i.e. [a, b, c] ==> [a, gap, b, gap, c]
     children = vec([reshape(columns, 1, :); fill(the_gap, 1, ncols)])[1:(end - 1)]
 
-    # Unique class per call, so that (a) the <style> block below only affects
-    # this instance and (b) multiple Columns()/TwoColumn()/ThreeColumn() calls
-    # on the same page don't clash with each other.
-    # WCAG 1.4.10 (Reflow): fixed-percentage-width columns become unreadably
-    # narrow (or require horizontal scrolling) once the viewport shrinks to
-    # the 320px minimum reflow width, so stack columns vertically below a
-    # 600px breakpoint. This must live in a real <style> block (rather than
-    # an inline `style="..."` attribute) because inline styles cannot contain
-    # `@media` rules.
-    id = "pluto-columns-$(string(rand(UInt64); base=16))"
-
     row = Div(
-        children; style=Dict("display" => "flex", "flex-direction" => "row"), class=id
+        children;
+        style=Dict("display" => "flex", "flex-direction" => "row"),
+        class="ptt-columns",
     )
 
-    return @htl("""
+    # WCAG 1.4.10 (Reflow): fixed-percentage-width columns become unreadably narrow once
+    # the viewport shrinks to the 320px minimum reflow width (e.g. 400% zoom), so stack
+    # them below a 600px breakpoint. The rule must live in a <style> block because inline
+    # styles cannot contain `@media`. The block is the same for every call, so repeated
+    # Columns on one page are harmless and the output is deterministic. The percentage
+    # gap does not work in a column direction, so it is replaced by `row-gap`.
+    # Returned as a Div wrapping the style and the row, so the result is still a Div for
+    # code that composes or dispatches on it.
+    css = @htl("""
     <style>
     @media (max-width: 600px) {
-        .$(id) {
-            flex-direction: column !important;
-        }
+        .ptt-columns { flex-direction: column !important; row-gap: 1rem; }
+        .ptt-columns > * { flex: 0 0 auto !important; }
+        .ptt-columns > .ptt-columns-gap { display: none !important; }
     }
     </style>
-    $(row)
     """)
+    return Div([css, row])
 end
+
 
 """
     TwoColumn(a, b; [widths, gap])

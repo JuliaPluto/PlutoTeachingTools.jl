@@ -1,16 +1,18 @@
 @testset "Columns" begin
-    html_str = repr(MIME"text/html"(), Columns(md"a", md"b", md"c"))
+    cols = Columns(md"a", md"b", md"c")
+    # still the same type as a plain Div, so composing with ExperimentalLayout keeps working
+    @test typeof(cols) == typeof(PlutoTeachingTools.Div([]))
+    html_str = repr(MIME"text/html"(), cols)
     @test occursin("@media (max-width: 600px)", html_str)
     @test occursin("flex-direction: column", html_str)
     @test occursin("display: flex", html_str)
+    @test occursin("row-gap", html_str)
+    # the stacked layout hides the percentage gaps (two for three columns)
+    @test occursin("ptt-columns-gap", html_str)
+    @test count("class='ptt-columns-gap'", html_str) == 2
 
-    # each call should get its own unique class, so multiple Columns() on one
-    # page don't clash with each other
-    html_str1 = repr(MIME"text/html"(), Columns(md"a", md"b"))
-    html_str2 = repr(MIME"text/html"(), Columns(md"c", md"d"))
-    class1 = match(r"class=[\"']([^\"']+)[\"']", html_str1)[1]
-    class2 = match(r"class=[\"']([^\"']+)[\"']", html_str2)[1]
-    @test class1 != class2
+    # deterministic output: identical calls give identical HTML
+    @test html_str == repr(MIME"text/html"(), Columns(md"a", md"b", md"c"))
 end
 
 @testset "TwoColumn" begin
