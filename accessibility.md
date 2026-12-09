@@ -81,6 +81,10 @@ before. Below 600px they stack into one column, with `row-gap` replacing the per
 Visual layout at normal widths is unchanged. Code that reads the result's own `style` or
 `children` sees the wrapper rather than the row.
 
+The breakpoint is the viewport width, not the width of the container. `aside(Columns(...))` works,
+and stacks on a narrow viewport. In a wide window, where Pluto places the aside in the page margin,
+its columns stay side by side and are narrow (about 150px each for `TwoColumn`).
+
 ### Custom colors in `section_outline`
 
 `section_outline`'s `color` keyword is mixed with black (light theme) or white (dark theme) via
