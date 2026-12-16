@@ -1,0 +1,7 @@
+{
+  "name": "pluto-teaching-tools-media",
+  "private": true,
+  "type": "module",
+  "description": "Regenerates the screenshots in ../images used by ../index.html",
+  "dependencies": { "playwright": "^1.48.0" }
+}

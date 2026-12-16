@@ -1,0 +1,9 @@
+[deps]
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+PlutoTeachingTools = "661c6b06-c737-4d37-b85c-46df65de6f69"
+
+[sources]
+PlutoTeachingTools = {path = ".."}
+
+[compat]
+Documenter = "1"

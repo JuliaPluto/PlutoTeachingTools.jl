@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PlutoTeachingTools.jl</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="images/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="images/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <style>
+        :root { color-scheme: light dark; }
+        body { font-family: sans-serif; max-width: 52rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.5; }
+        li { margin: 0.4rem 0; }
+        h2 { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid #ccc; }
+        h3 { margin-top: 2rem; }
+        ul.features li { margin: 0.3rem 0; }
+        figure { margin: 1.5rem 0; }
+        figure img { display: block; max-width: 100%; height: auto; border: 1px solid #ccc; border-radius: 6px; background: #fff; }
+        figure.hero img { width: 100%; max-width: 600px; }
+        figcaption { margin-top: 0.4rem; font-size: 0.95rem; }
+        ol.steps { list-style: none; padding: 0; counter-reset: step; }
+        ol.steps li { counter-increment: step; margin: 1.5rem 0; }
+        ol.steps figure { margin: 0; }
+        ol.steps figcaption::before { content: "Step " counter(step) ". "; font-weight: bold; }
+        /* Added by the script below when JavaScript runs; without it the whole list stays visible. */
+        .player-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 1rem 0 0; }
+        .player-controls button { font: inherit; padding: 0.3rem 0.9rem; border: 1px solid #555; border-radius: 4px; background: #f2f2f2; color: #111; cursor: pointer; }
+        .player-controls button:disabled { color: #666; border-color: #aaa; cursor: default; }
+        .player-controls button:focus-visible { outline: 3px solid #0f62b4; outline-offset: 2px; }
+        .player-controls [role=status] { margin-left: 0.5rem; }
+        ol.steps.player figcaption { min-height: 4.5em; }
+        .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+        code { font-size: 0.95em; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>PlutoTeachingTools.jl</h1>
+        <p>Functions for Pluto notebooks used for teaching and tutorials.</p>
+        <h2>Where to start</h2>
+        <ul>
+            <li><a href="example.html">Example notebook</a>: most functions in use</li>
+            <li><a href="api/">API reference</a>: every exported function and its optional arguments</li>
+            <li><a href="api/accessibility/">Accessibility</a>: WCAG fixes applied to the package's output</li>
+            <li><a href="api/courses/">Courses and sites</a> using PlutoTeachingTools</li>
+            <li><a href="https://github.com/JuliaPluto/PlutoTeachingTools.jl">Source code on GitHub</a></li>
+        </ul>
+
+        <h2>What it looks like</h2>
+        <h3>Each box is one line of code</h3>
+        <figure>
+            <img src="images/code-and-output.png" width="1000" height="373"
+                 alt="Three rows, each pairing a line of notebook code with its rendered result. hint(md&quot;It may be useful to make use of the identity sin theta squared plus cos theta squared equals 1&quot;) renders a blue Hint box. question_box(md&quot;Why does the stone have a greater force?&quot;) renders a green Question box. keep_working() renders a red Keep working on it box.">
+            <figcaption>Code on the left, what students see on the right.</figcaption>
+        </figure>
+
+        <h3>Reactive feedback on a student's answer</h3>
+        <p>In the <a href="example.html">example notebook</a> a student edits one function, and the feedback box below it updates as soon as the cell reruns. The instructor writes the checking cell once, using <code>still_missing()</code>, <code>keep_working()</code>, <code>almost(...)</code> and <code>correct()</code>. The two lines under the function are test calls, <code>smallest_number([5,4,2000,30])</code> and <code>smallest_number([5])</code>, so students see what their function returns as they write it. The four steps below show one student working through the exercise <q>Write a function that finds the smallest number in a vector.</q></p>
+        <ol class="steps">
+            <li><figure>
+                <img src="images/walkthrough-1.png" width="700" height="321"
+                     alt="The exercise, the starting function with return missing, the two test calls each showing missing, and a Missing Response box saying to replace missing with your answer.">
+                <figcaption>The function starts as <code>return missing</code>, both test calls give <code>missing</code>, and the box says <q>Replace <code>missing</code> with your answer.</q></figcaption>
+            </figure></li>
+            <li><figure>
+                <img src="images/walkthrough-2.png" width="700" height="320"
+                     alt="The function now returns first(xs), the two test calls both show 5, and a red Keep working on it box says the answer is not quite right.">
+                <figcaption>The student tries <code>return first(xs)</code>. The test calls give 5 and 5, and the box says <q>Keep working on it! The answer is not quite right.</q></figcaption>
+            </figure></li>
+            <li><figure>
+                <img src="images/walkthrough-3.png" width="700" height="320"
+                     alt="The function now returns maximum(xs), the test calls show 2000 and 5, and an Almost there box says the student got the biggest number, not the smallest.">
+                <figcaption>The student tries <code>return maximum(xs)</code>. The test calls give 2000 and 5, and the box is targeted: <q>Almost there! Whoops, you got the biggest number, not the smallest.</q></figcaption>
+            </figure></li>
+            <li><figure>
+                <img src="images/walkthrough-4.png" width="700" height="320"
+                     alt="The function now returns minimum(xs), the test calls show 4 and 5, and a green Got it box congratulates the student.">
+                <figcaption>The student tries <code>return minimum(xs)</code>. The test calls give 4 and 5, and a green <q>Got it!</q> box congratulates the student.</figcaption>
+            </figure></li>
+        </ol>
+
+        <h2>More features</h2>
+        <p>Each item links to the <a href="api/reference/">API reference</a>.</p>
+        <ul class="features">
+            <li><a href="api/reference/#Boxes-for-text">Note boxes</a>: <code>hint</code>, <code>tip</code>, <code>warning_box</code>, <code>question_box</code>, <code>answer_box</code>, <code>keyconcept</code>, <code>blockquote</code> and more.</li>
+            <li><a href="api/reference/#Feedback-on-student-answers">Feedback boxes</a> for exercises, plus <a href="api/reference/#Checking-types">type checks</a> that tell students when a variable has the wrong type.</li>
+            <li><a href="api/reference/#PlutoTeachingTools.Foldable"><code>Foldable</code></a>: collapsible content, for example answers hidden until a student opens them.</li>
+            <li><a href="api/reference/#Figures-and-files">Figures and files</a>: <code>figure_with_alt</code> for figures with alt text and captions, and <code>RobustLocalResource</code>, which uses a local copy of an image when there is one and falls back to the URL, so a notebook works with or without its files.</li>
+            <li><a href="api/reference/#Layout">Layout</a>: <code>Columns</code>, <code>TwoColumn</code>, <code>ThreeColumn</code> and <code>aside</code> for margin notes.</li>
+            <li><a href="api/reference/#Math">Math helpers</a>: <code>latexify_md</code> and <code>@widemath_str</code>.</li>
+            <li><a href="api/reference/#Footnotes">Footnotes</a> with numbered, superscript, subscript or baseline styles.</li>
+	    <li> <a href="api/reference/#PlutoTeachingTools.section_outline"><code>section_outline</code></a> for a titled, colored section.</li>
+            <li><a href="api/reference/#PlutoTeachingTools.present_button">Presentation mode</a>: <code>ChooseDisplayMode</code> for presenting or using full width when working in a notebook.</li>
+            <li><a href="api/reference/#Languages">Languages</a>: prompts and messages in several languages, chosen with <code>set_language!</code>.</li>
+            <li><a href="api/reference/#Accessibility-patches">Accessibility patches</a> that improve Pluto's own output, with the <a href="api/accessibility/">accessibility page</a> describing them.</li>
+	    <li><a href="api/reference/#PlutoTeachingTools.TODO"><code>TODO</code></a> markers</li> 
+        </ul>
+    </main>
+
+    <script>
+    // Turns the list of steps into a player: nothing plays until Play is pressed, it plays once, and it can be paused, stepped or reset.
+    // Without JavaScript the whole list stays visible.
+    (function () {
+        var list = document.querySelector("ol.steps");
+        if (!list) return;
+        var items = Array.prototype.slice.call(list.children);
+        var n = items.length, i = 0, timer = null, DELAY_MS = 3000;
+
+        function button(label, onclick) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.textContent = label;
+            b.addEventListener("click", onclick);
+            return b;
+        }
+        var prev = button("Previous", function () { stop(); show(i - 1); });
+        var play = button("Play", toggle);
+        var next = button("Next", function () { stop(); show(i + 1); });
+        var reset = button("Reset", function () { stop(); show(0); });
+        var status = document.createElement("span");
+        status.setAttribute("role", "status");   // announces the new step to screen readers
+        var bar = document.createElement("div");
+        bar.className = "player-controls";
+        bar.setAttribute("role", "group");
+        bar.setAttribute("aria-label", "Walkthrough controls");
+        [prev, play, next, reset, status].forEach(function (el) { bar.appendChild(el); });
+        list.parentNode.insertBefore(bar, list);
+        list.classList.add("player");
+
+        function show(k) {
+            i = Math.max(0, Math.min(n - 1, k));
+            items.forEach(function (li, j) { li.hidden = j !== i; });
+            var caption = items[i].querySelector("figcaption").textContent;
+            status.textContent = "";
+            var visible = document.createElement("span");
+            visible.textContent = "Step " + (i + 1) + " of " + n;
+            var spoken = document.createElement("span");
+            spoken.className = "sr-only";
+            spoken.textContent = ". " + caption;
+            status.appendChild(visible);
+            status.appendChild(spoken);
+            prev.disabled = i === 0;
+            next.disabled = i === n - 1;
+        }
+        function stop() {
+            clearInterval(timer);
+            timer = null;
+            play.textContent = "Play";
+        }
+        function toggle() {
+            if (timer) { stop(); return; }
+            if (i >= n - 1) show(0);
+            play.textContent = "Pause";
+            timer = setInterval(function () {
+                show(i + 1);
+                if (i >= n - 1) stop();
+            }, DELAY_MS);
+        }
+        show(0);
+    })();
+    </script>
+</body>
+</html>

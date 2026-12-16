@@ -1,0 +1,117 @@
+# API reference
+
+```@meta
+CurrentModule = PlutoTeachingTools
+```
+
+The [example notebook](https://juliapluto.github.io/PlutoTeachingTools.jl/example.html) shows
+most functions in use. Several functions have optional arguments that it does not demonstrate;
+they are documented below.
+
+## The contrib folder
+
+The [contrib](https://github.com/JuliaPluto/PlutoTeachingTools.jl/tree/main/contrib) folder holds
+unsupported extras that the package does not load, such as
+[uses_function.jl](https://github.com/JuliaPluto/PlutoTeachingTools.jl/blob/main/contrib/uses_function.jl)
+for checking whether a student's function uses another one. The comments at the top of each file
+show how to use it.
+
+## Boxes for text
+
+```@docs
+hint
+tip
+protip
+almost
+warning_box
+question_box
+answer_box
+danger
+keyconcept
+blockquote
+TODO
+section_outline
+```
+
+## Feedback on student answers
+
+```@docs
+correct
+still_missing
+still_nothing
+keep_working
+wrong_type
+var_not_defined
+func_not_defined
+not_defined
+expected_failure
+confetti
+```
+
+## Checking types
+
+```@docs
+type_isa
+type_eq
+code_for_check_type_funcs
+display_msg_if_fail
+```
+
+## Figures and files
+
+```@docs
+figure_with_alt
+RobustLocalResource
+```
+
+## Layout
+
+```@docs
+Columns
+TwoColumn
+ThreeColumn
+TwoColumnWideLeft
+TwoColumnWideRight
+aside
+set_aside_width
+Foldable
+nbsp
+WidthOverDocs
+ChooseDisplayMode
+present_button
+```
+
+## Math
+
+```@docs
+latexify_md
+wrap_tex
+@widemath_str
+```
+
+## Footnotes
+
+```@docs
+FootnotesNumbered
+FootnotesInlineNumbered
+FootnotesBottomNumbered
+FootnotesInlineStyleSuperscript
+FootnotesInlineStyleSubscript
+FootnotesInlineStyleBaseline
+```
+
+## Languages
+
+```@docs
+AbstractLanguage
+set_language!
+preferred_text
+```
+
+## Accessibility patches
+
+```@docs
+accessibility_patches
+accessibility_patch_names
+```
+

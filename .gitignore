@@ -1,0 +1,8 @@
+/Manifest.toml
+/test/Manifest.toml
+data
+/docs/Manifest.toml
+/docs/build/
+/docs/src/accessibility.md
+scripts
+pluto_state_cache
