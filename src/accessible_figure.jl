@@ -25,7 +25,8 @@ end
 
 """
     figure_with_alt(p, alt; caption=nothing, description=nothing, width=nothing,
-                    format=nothing, interactive=false, lang=default_language[])
+                    format=nothing, interactive=false, long_alt=false,
+                    lang=default_language[])
     figure_with_alt(p; decorative=true, kwargs...)
 
 Display a plot or image with alternative text, so that screen reader users get its content
@@ -61,6 +62,8 @@ in Pluto. The image is used unless `interactive=true`, which keeps tooltips and 
   not rendered, so a high resolution PNG of a figure which also offers SVG is shown at its
   own size, up to the width of its container. Pass `width` to choose another.
 - `interactive`: show `p` as `text/html` even if it can also be shown as an image.
+- `long_alt`: suppress the warning for `alt` longer than 500 characters, when the length
+  is intended.
 
 # Writing alternative text
 The package can only check that `alt` exists, not that it is useful.
@@ -107,6 +110,7 @@ function figure_with_alt(
     width=nothing,
     format::Union{Symbol,Nothing}=nothing,
     interactive::Bool=false,
+    long_alt::Bool=false,
     lang::AbstractLanguage=default_language[],
 )
     if !isempty(text) && alt != text
@@ -120,7 +124,7 @@ function figure_with_alt(
             ),
         )
     end
-    if length(alt) > 500
+    if !long_alt && length(alt) > 500
         @warn "alt text is longer than 500 characters. Consider moving details to the `description` keyword." maxlog = 1
     end
     content = if !interactive
