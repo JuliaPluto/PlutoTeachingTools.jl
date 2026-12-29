@@ -49,6 +49,9 @@ export accessibility_patches, accessibility_patch_names
 include("accessible_figure.jl")
 export figure_with_alt
 
+include("labeled.jl")
+export labeled
+
 include("robustlocalresource.jl")
 export RobustLocalResource
 

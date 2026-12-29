@@ -45,6 +45,10 @@ using Markdown
         include("accessible_figure.jl")
     end
 
+    @testset "Labeled widgets" begin
+        include("labeled.jl")
+    end
+
     @testset "aside" begin
         include("aside.jl")
     end
