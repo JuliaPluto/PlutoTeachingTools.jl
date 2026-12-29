@@ -29,6 +29,9 @@ What the package does for you, and what to expect:
 - **Figures can have text alternatives.** Figures made with `figure_with_alt` carry alt text and,
   where the author wrote one, a longer description that is available even while collapsed. A figure
   without this was not made with that function; ask the author.
+- **Controls can have names.** Widgets wrapped with `labeled` are announced with their label, and
+  clicking the text works like clicking the widget. A widget announced without a name was probably
+  not labeled; tell the author.
 - **Keyboard focus is visible** on the display-mode checkboxes (`ChooseDisplayMode`, `WidthOverDocs`).
 - **Colors follow your theme.** Quote borders (`blockquote`) and `section_outline` colors adapt to
   light and dark themes.
@@ -43,6 +46,9 @@ Things this package gives you:
 
 - **Figures:** wrap plots and images in `figure_with_alt(p, alt)`, with an optional `caption` and a
   longer `description`. Give every non-decorative figure a text alternative.
+- **Widgets:** PlutoUI widgets have no label of their own. Wrap each one in `labeled`, with `@bind`
+  inside the call: `labeled("Number of points", @bind n Slider(1:100; show_value=true))`. Use
+  `hide_label=true` only where the context is already visible, such as in a table.
 - **Language:** set the notebook language with `set_language!` so that built-in text is marked up
   with the right `lang`.
 - **Unreleased Pluto and PlutoUI fixes:** put `accessibility_patches()` in a cell by itself to apply
@@ -56,7 +62,7 @@ Things this package gives you:
 General practices this package cannot enforce for you:
 
 - Use one top-level heading and do not skip heading levels. Table-of-contents navigation depends on it.
-- Put a visible text label beside every `@bind` widget, and give sliders `show_value=true` so reading
+- Give every `@bind` widget a visible label (`labeled` does this), and give sliders `show_value=true` so reading
   the value does not require dragging.
 - Write descriptive link text; avoid "here" and "click".
 - Do not convey information by color alone; vary markers or line styles as well.
@@ -117,6 +123,7 @@ Use `only` or `except` with names from `accessibility_patch_names()` to choose a
 | `ChooseDisplayMode`, `WidthOverDocs` | 2.4.7 Focus Visible | Checkboxes now show a `:focus-visible` outline for keyboard navigation. |
 | `aside` | 1.3.1 Info and Relationships | Added `aria-label="Aside"`, and a docstring note that `aside` content should be supplementary/non-critical (see below). |
 | `figure_with_alt(p, alt)` (new) | [1.1.1 Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content) | Shows a plot or image as `<img alt>` inside `<figure>`, with an optional caption and a longer description, which assistive technology is given even while it is collapsed. Large SVGs are replaced by PNG (or choose with `format`). Interactive HTML, such as `plotly()` figures, stays interactive inside a `<figure aria-label>`. |
+| `labeled(label, widget)` (new) | [4.1.2 Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value), 1.3.1 Info and Relationships | Wraps a widget in `<label>`, which gives it an accessible name and makes the text clickable. The text can be visually hidden with `hide_label=true`. |
 | `accessibility_patches()` (new) | 1.4.3, 2.5.8 | Applies fixes for Pluto and PlutoUI that are not released yet. See [Fixes that are not released yet](#Fixes-that-are-not-released-yet). |
 
 ## Compatibility notes
