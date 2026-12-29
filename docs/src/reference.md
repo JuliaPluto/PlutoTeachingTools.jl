@@ -61,8 +61,13 @@ display_msg_if_fail
 
 ```@docs
 figure_with_alt
-labeled
 RobustLocalResource
+```
+
+## Widgets
+
+```@docs
+labeled
 ```
 
 ## Layout
