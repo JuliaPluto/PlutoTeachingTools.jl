@@ -606,6 +606,20 @@ figure_with_alt(
 	width=200,
 )
 
+# ╔═╡ 68aad892-0342-11f2-ade9-0310ed5c08f1
+md"""
+## Labeled widgets
+
+PlutoUI widgets have no label of their own, so screen readers cannot name them. `labeled(label, widget)` wraps a widget in an HTML `<label>`, which also makes the text clickable. Put `@bind` inside the call.
+"""
+
+# ╔═╡ 68cab4fc-0342-11f2-a00c-0756e4d8c214
+if isdefined(PlutoTeachingTools, :labeled)
+	PlutoTeachingTools.labeled(md"I have made my *prediction*.", @bind made_prediction CheckBox())
+else
+	md"`labeled` needs a newer release of PlutoTeachingTools."
+end
+
 # ╔═╡ c01cb0be-f3bd-11f1-8a71-9ddf8ecbfa99
 md"""
 ## Fixes not yet released in Pluto and PlutoUI
@@ -1283,6 +1297,8 @@ uuid = "23338594-aafe-5451-b93e-139f81909106"
 # ╟─ec6b46eb-8051-4ff8-a374-8baa51717f88
 # ╟─7d2c1f0a-3b8e-4c57-9a61-2f4d8e0b5c13
 # ╠═a94e6b52-0c1d-4f73-8e2a-5b7d9c3f1e08
+# ╟─68aad892-0342-11f2-ade9-0310ed5c08f1
+# ╠═68cab4fc-0342-11f2-a00c-0756e4d8c214
 # ╟─c01cb0be-f3bd-11f1-8a71-9ddf8ecbfa99
 # ╠═c3cef12a-f3bd-11f1-9c27-c553edfffc6e
 # ╟─00000000-0000-0000-0000-000000000001
