@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Planet banded in the feedback-box colors, with a check mark and a graduation cap</title>
+  <defs>
+    <clipPath id="c"><circle cx="32" cy="40" r="24"/></clipPath>
+    <radialGradient id="s" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity=".15"/></radialGradient>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect x="0" y="0" width="64" height="31" fill="#5c8045"/>
+    <rect x="0" y="31" width="64" height="11" fill="#5878a0"/>
+    <rect x="0" y="42" width="64" height="11" fill="#a5655e"/>
+    <rect x="0" y="53" width="64" height="12" fill="#80773b"/>
+    <circle cx="32" cy="40" r="24" fill="url(#s)"/>
+  </g>
+  <path d="M21 44l8 8 14-16" fill="none" stroke="#000" stroke-opacity=".4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21 44l8 8 14-16" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="32,3 59,13 32,23 5,13" fill="#2b2b2b" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M54 15v11" stroke="#f2c14e" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="54" cy="28" r="3" fill="#f2c14e"/>
+</svg>
